@@ -60,7 +60,19 @@ Fil conducteur : *la technologie au service de la gestion de projet, du suivi-é
   - Icône d’onglet « K » (`favicon.svg` + `favicon.ico`).
   - Page 404 bilingue (`src/pages/404.astro`).
   - Vidéos compressées pour le web (`public/videos/`, H.264, lecture au clic) : section « En vidéo » sur « À propos » et lecteur dans les fiches des 2 vlogs.
-- [ ] **Étape 6** : mise en ligne sur GitHub Pages
+- [x] **Étape 6** : mise en ligne sur GitHub Pages (2026-12-05) — **https://pastormajor16.github.io**
+  - Dépôt public : https://github.com/PastorMajor16/PastorMajor16.github.io (compte GitHub de Kabir)
+  - Déploiement automatique : `.github/workflows/deploy.yml` construit et publie le site à chaque `git push` sur `main` (1 à 2 minutes).
+  - `site` rempli dans `astro.config.mjs` → plan du site (`/sitemap-index.xml`), `robots.txt` et aperçu de partage avec adresses complètes.
+
+## Mettre le site à jour (après une modification)
+```
+npm run build          # vérifier qu’il n’y a pas d’erreur
+git add -A
+git commit -m "Ce que j’ai changé"
+git push               # GitHub republie le site tout seul
+```
+Suivre la publication : onglet **Actions** du dépôt sur GitHub.
 
 ## Ce que j'ai appris
 - Étape 1 : `npm create astro` crée un projet prêt à l'emploi ; chaque fichier de `src/pages/` devient une page du site.
@@ -93,6 +105,10 @@ Fil conducteur : *la technologie au service de la gestion de projet, du suivi-é
   - Les balises **Open Graph** (`og:title`, `og:image`…) décident de ce qui s’affiche quand on partage un lien.
   - `preload="none"` : la vidéo ne se télécharge que si on clique dessus, la page reste rapide.
   - `-movflags +faststart` (ffmpeg) : la vidéo peut commencer avant d’être entièrement téléchargée.
+- Étape 6 :
+  - **GitHub Pages** héberge gratuitement un site statique ; un dépôt nommé `<compte>.github.io` donne l’adresse courte à la racine.
+  - **GitHub Actions** : un fichier `.yml` décrit les étapes (récupérer le code → construire avec Astro → publier) qui s’exécutent à chaque envoi.
+  - Les dossiers `medias-a-trier/` et `notes/` restent sur le PC (`.gitignore`) : rien de privé n’est publié.
 
 ## Captures
 Voir le dossier [`captures/`](captures/).
