@@ -1,0 +1,126 @@
+---
+// Contenu de la page d'accueil (utilisé par la version FR et la version EN).
+import { accueil, contact, galerieNgi } from '../../data/profil';
+import Galerie from './Galerie.astro';
+import { routes, type Lang } from '../../i18n/ui';
+import Structures from './Structures.astro';
+import { Image } from 'astro:assets';
+import portrait from '../../assets/portrait-kabir.png';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = accueil[lang];
+
+// Libellé et couleur de chaque statut de projet
+const statuts = {
+	fr: { fait: 'Réalisé', encours: 'En cours', prevu: 'À venir' },
+	en: { fait: 'Done', encours: 'Ongoing', prevu: 'Coming soon' },
+}[lang];
+---
+
+<section class="hero">
+	<div class="texte">
+		<p class="bonjour">{c.bonjour}</p>
+		<h1>{contact.nomComplet}</h1>
+		<p class="titre">{c.titre}</p>
+		<p class="intro">{c.intro}</p>
+		<div class="boutons">
+			<a class="btn plein" href={routes.projects[lang]}>{c.boutonProjets}</a>
+			<a class="btn" href={routes.contact[lang]}>{c.boutonContact}</a>
+		</div>
+	</div>
+	{contact.photo && <Image class="photo" src={portrait} alt={contact.nomComplet} width={240} height={240} loading="eager" />}
+</section>
+
+<section>
+	<h2>{c.chiffresTitre}</h2>
+	<div class="grille chiffres">
+		{c.chiffres.map((ch) => (
+			<div class="chiffre">
+				<strong>{ch.valeur}</strong>
+				<span>{ch.texte}</span>
+			</div>
+		))}
+	</div>
+</section>
+
+<Structures lang={lang} />
+
+<Galerie donnees={galerieNgi} lang={lang} format="paysage" />
+
+<section>
+	<h2>{c.axesTitre}</h2>
+	<div class="grille domaines">
+		{c.axes.map((axe) => (
+			<article class="carte">
+				<h3>{axe.titre}</h3>
+				<p>{axe.texte}</p>
+				<ul class="exemples">
+					{axe.exemples.map(([nom, statut]) => (
+						<li>
+							<span>{nom}</span>
+							<span class={`statut ${statut}`}>{statuts[statut as keyof typeof statuts]}</span>
+						</li>
+					))}
+				</ul>
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	section { margin-bottom: 3rem; }
+	.hero { padding: 2rem 0 1rem; display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+	.texte { flex: 1 1 30rem; }
+	.photo { border-radius: 50%; object-fit: cover; border: 4px solid var(--vert-clair); }
+	.bonjour { color: var(--vert); font-weight: 600; margin: 0; }
+	h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); margin: 0.2rem 0 0.4rem; }
+	.titre { font-weight: 600; color: var(--vert); margin: 0 0 1rem; letter-spacing: 0.01em; }
+	.intro { font-size: 1.15rem; color: var(--texte-doux); max-width: 46rem; }
+	.boutons { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+	.btn {
+		display: inline-block;
+		padding: 0.65rem 1.3rem;
+		border-radius: 0.5rem;
+		border: 2px solid var(--vert);
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.btn.plein { background: var(--vert); color: #fff; }
+	.btn.plein:hover { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+	.btn:not(.plein):hover { background: var(--vert-clair); }
+	.grille { display: grid; gap: 1rem; }
+	.domaines { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+	.carte {
+		border: 1px solid var(--bordure);
+		border-top: 4px solid var(--vert);
+		border-radius: 0.6rem;
+		padding: 1.2rem 1.3rem;
+	}
+	.carte h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+	.carte > p { margin: 0 0 0.9rem; color: var(--texte-doux); }
+	.exemples { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--bordure); }
+	.exemples li {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.8rem;
+		padding: 0.45rem 0;
+		border-bottom: 1px dashed var(--bordure);
+		font-size: 0.95rem;
+	}
+	.statut { flex-shrink: 0; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.6rem; }
+	.statut.fait { background: var(--vert); color: #fff; }
+	.statut.encours { background: #fff4d6; color: #8a5a00; }
+	.statut.prevu { background: #eef1f5; color: var(--texte-doux); }
+	.chiffres { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+	.chiffre {
+		background: var(--vert-clair);
+		border-radius: 0.6rem;
+		padding: 1.1rem 1.2rem;
+		display: flex;
+		flex-direction: column;
+	}
+	.chiffre strong { font-size: 2rem; color: var(--vert); line-height: 1.1; }
+	.chiffre span { color: var(--texte); font-size: 0.95rem; }
+</style>

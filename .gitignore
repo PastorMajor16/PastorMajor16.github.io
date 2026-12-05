@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# photos et vidéos brutes, avant tri (trop lourdes pour Git)
+medias-a-trier/
+
+# notes de travail internes (non publiées)
+notes/

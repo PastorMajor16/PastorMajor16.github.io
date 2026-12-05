@@ -1,0 +1,35 @@
+---
+// Section vidéos : lecteur HTML5 natif, chargé seulement au clic (preload="none").
+import { videos } from '../../data/profil';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = videos[lang];
+---
+
+<section class="videos">
+	<h2>{c.titre}</h2>
+	<div class="grille">
+		{c.liste.map((v) => (
+			<figure class={v.format}>
+				<video controls preload="none" playsinline poster={v.fichier.replace(/\.mp4$/, '.jpg')}>
+					<source src={v.fichier} type="video/mp4" />
+				</video>
+				<figcaption><strong>{v.titre}</strong><span>{v.detail}</span></figcaption>
+			</figure>
+		))}
+	</div>
+</section>
+
+<style>
+	.videos { margin-bottom: 2.5rem; }
+	.grille { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: start; }
+	@media (max-width: 48rem) { .grille { grid-template-columns: 1fr; } }
+	figure { margin: 0; background: #0b1a2b; border-radius: 0.8rem; overflow: hidden; }
+	video { display: block; width: 100%; background: #000; }
+	.portrait video { max-height: 34rem; }
+	figcaption { padding: 0.7rem 0.9rem 0.9rem; color: #fff; display: flex; flex-direction: column; gap: 0.2rem; }
+	figcaption strong { font-size: 0.95rem; }
+	figcaption span { font-size: 0.85rem; color: #b9c7d6; }
+</style>

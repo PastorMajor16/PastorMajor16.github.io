@@ -1,0 +1,86 @@
+---
+// Fiche détaillée d'un projet (FR ou EN).
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { pageProjets } from '../../data/profil';
+import { routes, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; projet: CollectionEntry<'projets'> }
+const { lang, projet } = Astro.props;
+const c = pageProjets[lang];
+const d = projet.data;
+---
+
+<a class="retour" href={routes.projects[lang]}>{c.retour}</a>
+
+<header class="entete">
+	<div class="meta">
+		<span class={`statut ${d.statut}`}>{c.statuts[d.statut]}</span>
+		<span class="domaine">{c.domaines[d.domaine]}</span>
+	</div>
+	<h1>{d.titre[lang]}</h1>
+	<p class="resume">{d.resume[lang]}</p>
+</header>
+
+{d.video ? (
+	<video class="video" controls preload="none" playsinline poster={d.video.replace(/.mp4$/, '.jpg')}>
+		<source src={d.video} type="video/mp4" />
+	</video>
+) : d.image && (
+	<Image class="image" src={d.image} alt={d.imageAlt?.[lang] ?? d.titre[lang]} widths={[640, 1100]} sizes="(max-width: 64rem) 100vw, 64rem" />
+)}
+
+<div class="corps">
+	<div class="principal">
+		<section>
+			<h2>{c.contexte}</h2>
+			<p>{d.contexte[lang]}</p>
+		</section>
+		<section>
+			<h2>{c.realise}</h2>
+			<ul class="coches">{d.realise[lang].map((x) => <li>{x}</li>)}</ul>
+		</section>
+		{d.resultats && (
+			<section>
+				<h2>{c.resultats}</h2>
+				<ul class="coches">{d.resultats[lang].map((x) => <li>{x}</li>)}</ul>
+			</section>
+		)}
+	</div>
+	<aside>
+		<h2>{c.periode}</h2>
+		<p>{d.periode[lang]}</p>
+		{d.outils.length > 0 && (
+			<>
+				<h2>{c.outils}</h2>
+				<ul class="pastilles">{d.outils.map((o) => <li>{o}</li>)}</ul>
+			</>
+		)}
+	</aside>
+</div>
+
+<style>
+	.retour { display: inline-block; margin: 0.5rem 0 1.2rem; text-decoration: none; font-weight: 600; }
+	.meta { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+	.domaine { color: var(--texte-doux); font-size: 0.9rem; }
+	.statut { font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.6rem; }
+	.statut.fait { background: var(--vert); color: #fff; }
+	.statut.encours { background: #fff4d6; color: #8a5a00; }
+	.statut.prevu { background: #eef1f5; color: var(--texte-doux); }
+	h1 { margin: 0.5rem 0; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+	.resume { font-size: 1.15rem; color: var(--texte-doux); max-width: 46rem; }
+	.image { width: 100%; height: auto; max-height: 34rem; object-fit: contain; background: #0b1a2b; border-radius: 0.8rem; margin: 1rem 0 1.5rem; }
+	.video { display: block; width: 100%; max-height: 40rem; background: #000; border-radius: 0.8rem; margin: 1rem 0 1.5rem; }
+	.corps { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 2.5rem; margin-top: 1rem; }
+	.corps h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+	section { margin-bottom: 1.8rem; }
+	aside { background: var(--vert-clair); border-radius: 0.8rem; padding: 1.1rem 1.2rem; align-self: start; }
+	aside h2 { font-size: 0.95rem; }
+	aside p { margin: 0 0 1rem; }
+	.coches { list-style: none; padding: 0; margin: 0; }
+	.coches li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; }
+	.coches li::before { content: '✔'; position: absolute; left: 0; color: var(--vert); font-weight: 700; }
+	.pastilles { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+	.pastilles li { background: #fff; color: var(--vert); border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.85rem; }
+	@media (max-width: 48rem) { .corps { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

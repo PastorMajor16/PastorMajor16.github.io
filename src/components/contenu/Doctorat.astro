@@ -1,0 +1,136 @@
+---
+// Page « Version doctorat » (FR et EN) : pensée pour un futur directeur de thèse.
+import { Image } from 'astro:assets';
+import portrait from '../../assets/portrait-kabir.png';
+import { doctorat, contact } from '../../data/profil';
+import { routes, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = doctorat[lang];
+const cv = contact.cv[lang];
+---
+
+<section class="hero">
+	<div class="texte">
+		<p class="surtitre">{c.surtitre} · {contact.nomComplet}</p>
+		<h1>{c.titre}</h1>
+		<p class="intro">{c.intro}</p>
+		<div class="boutons">
+			<a class="btn plein" href={cv} download>{c.boutonCv}</a>
+			<a class="btn" href={routes.contact[lang]}>{c.boutonContact}</a>
+		</div>
+	</div>
+	<Image class="photo" src={portrait} alt={contact.nomComplet} width={200} height={200} loading="eager" />
+</section>
+
+<section>
+	<h2>{c.faitsTitre}</h2>
+	<div class="faits">
+		{c.faits.map((f) => (
+			<div class="fait"><strong>{f.valeur}</strong><span>{f.texte}</span></div>
+		))}
+	</div>
+</section>
+
+<section class="position">
+	<h2>{c.positionTitre}</h2>
+	{c.position.map((p) => <p>{p}</p>)}
+</section>
+
+<section>
+	<h2>{c.pistesTitre}</h2>
+	<p class="sous">{c.pistesIntro}</p>
+	<ol class="pistes">
+		{c.pistes.map((p) => (
+			<li><h3>{p.titre}</h3><p>{p.texte}</p></li>
+		))}
+	</ol>
+</section>
+
+<section>
+	<h2>{c.rechercheTitre}</h2>
+	<div class="recherche">
+		{c.recherche.map((r) => (
+			<article>
+				<h3>{r.titre}</h3>
+				<p class="lieu">{r.lieu}</p>
+				<p>{r.texte}</p>
+			</article>
+		))}
+	</div>
+	<p><a href={routes.projects[lang]}>{c.voirProjets} →</a></p>
+</section>
+
+<section class="encadre">
+	<h2>{c.enseignementTitre}</h2>
+	<p class="sous">{c.enseignementIntro}</p>
+	<ul class="coches">{c.enseignement.map((x) => <li>{x}</li>)}</ul>
+</section>
+
+<section>
+	<h2>{c.competencesTitre}</h2>
+	<div class="competences">
+		{c.competences.map((g) => (
+			<div>
+				<h3>{g.titre}</h3>
+				<ul class="pastilles">{g.items.map((i) => <li>{i}</li>)}</ul>
+			</div>
+		))}
+	</div>
+</section>
+
+<section>
+	<h2>{c.distinctionsTitre}</h2>
+	<ul class="coches">{c.distinctions.map((x) => <li>{x}</li>)}</ul>
+</section>
+
+<section class="documents">
+	<h2>{c.documentsTitre}</h2>
+	<p>{c.documents}</p>
+	<div class="boutons">
+		<a class="btn plein" href={cv} download>{c.boutonCv}</a>
+		<a class="btn" href={routes.contact[lang]}>{c.boutonContact}</a>
+	</div>
+</section>
+
+<style>
+	section { margin-bottom: 2.8rem; }
+	.hero { display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 1.5rem 0 0.5rem; }
+	.texte { flex: 1 1 30rem; }
+	.surtitre { color: var(--vert); font-weight: 600; margin: 0 0 0.4rem; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85rem; }
+	h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 0 0 0.8rem; line-height: 1.2; }
+	.intro { font-size: 1.1rem; color: var(--texte-doux); max-width: 46rem; }
+	.photo { border-radius: 50%; object-fit: cover; border: 4px solid var(--vert-clair); }
+	.boutons { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+	.btn { display: inline-block; padding: 0.65rem 1.2rem; border-radius: 0.5rem; border: 2px solid var(--vert); text-decoration: none; font-weight: 600; }
+	.btn.plein { background: var(--vert); color: #fff; }
+	.btn.plein:hover { background: var(--bleu); border-color: var(--bleu); }
+	.btn:not(.plein):hover { background: var(--vert-clair); }
+	.faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+	.fait { background: var(--vert-clair); border-radius: 0.6rem; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+	.fait strong { font-size: 1.5rem; color: var(--vert); line-height: 1.1; }
+	.fait span { font-size: 0.92rem; }
+	.position p { max-width: 50rem; font-size: 1.05rem; }
+	.sous { color: var(--texte-doux); }
+	.pistes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; counter-reset: piste; }
+	.pistes li { counter-increment: piste; background: var(--bleu); color: #fff; border-radius: 0.8rem; padding: 1.2rem 1.3rem; }
+	.pistes li::before { content: counter(piste); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #9fd9b9; color: var(--bleu); font-weight: 700; margin-bottom: 0.6rem; }
+	.pistes h3 { color: #fff; margin: 0 0 0.4rem; font-size: 1.1rem; }
+	.pistes p { margin: 0; color: #d6e2ee; font-size: 0.95rem; }
+	.recherche { display: grid; gap: 1rem; }
+	.recherche article { border: 1px solid var(--bordure); border-left: 4px solid var(--vert); border-radius: 0.6rem; padding: 1rem 1.2rem; }
+	.recherche h3 { margin: 0; font-size: 1.08rem; }
+	.lieu { color: var(--vert); font-weight: 600; font-size: 0.9rem; margin: 0.2rem 0 0.5rem; }
+	.recherche p:last-child { margin: 0; color: var(--texte-doux); }
+	.encadre { background: var(--vert-clair); border-radius: 0.8rem; padding: 1.3rem 1.5rem; }
+	.encadre h2 { margin-top: 0; }
+	.coches { list-style: none; padding: 0; margin: 0; }
+	.coches li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; }
+	.coches li::before { content: '✔'; position: absolute; left: 0; color: var(--vert); font-weight: 700; }
+	.competences { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.2rem; }
+	.competences h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+	.pastilles { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+	.pastilles li { background: var(--vert-clair); color: var(--vert); border-radius: 999px; padding: 0.2rem 0.75rem; font-size: 0.88rem; }
+	.documents { border-top: 1px solid var(--bordure); padding-top: 1.5rem; }
+</style>

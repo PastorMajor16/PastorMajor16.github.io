@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Doctorat from '../components/contenu/Doctorat.astro';
+import { doctorat } from '../data/profil';
+---
+
+<Base lang="fr" page="phd" title="Version doctorat" description={doctorat.fr.titre}><Doctorat lang="fr" /></Base>

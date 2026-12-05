@@ -1,0 +1,90 @@
+---
+// En-tête : nom, menu et bouton pour changer de langue.
+import { routes, useTranslations, type Lang, type PageKey } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+	page: PageKey; // la page actuelle, pour la mettre en évidence dans le menu
+	alt?: Record<Lang, string>; // adresse de cette page dans chaque langue
+}
+
+const { lang, page, alt = routes[page] } = Astro.props;
+const t = useTranslations(lang);
+const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
+const menu: PageKey[] = ['home', 'about', 'projects', 'phd', 'contact'];
+---
+
+<header>
+	<div class="barre">
+		<a class="nom" href={routes.home[lang]}>{t('site.name')}</a>
+
+		<nav aria-label="Menu">
+			{menu.map((key) => (
+				<a href={routes[key][lang]} aria-current={key === page ? 'page' : undefined}>
+					{t(`nav.${key}`)}
+				</a>
+			))}
+		</nav>
+
+		<a class="langue" href={alt[otherLang]} hreflang={otherLang} lang={otherLang}>
+			{t('lang.switch')}
+		</a>
+	</div>
+</header>
+
+<style>
+	header {
+		border-bottom: 1px solid var(--bordure);
+		background: var(--fond);
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+	.barre {
+		max-width: var(--largeur);
+		margin: 0 auto;
+		padding: 0.9rem 1.25rem;
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+		flex-wrap: wrap;
+	}
+	.nom {
+		font-weight: 700;
+		font-size: 1.2rem;
+		color: var(--bleu);
+		text-decoration: none;
+	}
+	nav {
+		display: flex;
+		gap: 1.1rem;
+		flex-wrap: wrap;
+		flex: 1;
+	}
+	nav a {
+		color: var(--texte-doux);
+		text-decoration: none;
+		padding: 0.2rem 0;
+		border-bottom: 2px solid transparent;
+	}
+	nav a:hover { color: var(--bleu); }
+	nav a[aria-current='page'] {
+		color: var(--bleu);
+		border-bottom-color: var(--vert);
+		font-weight: 600;
+	}
+	.langue {
+		font-size: 0.9rem;
+		text-decoration: none;
+		border: 1px solid var(--vert);
+		border-radius: 999px;
+		padding: 0.25rem 0.8rem;
+	}
+	.langue:hover { background: var(--vert-clair); }
+
+	/* Petit écran (téléphone) : le nom et la langue en haut, le menu sur sa propre ligne */
+	@media (max-width: 40rem) {
+		.barre { justify-content: space-between; gap: 0.6rem 1rem; }
+		nav { order: 3; flex-basis: 100%; gap: 0.9rem; font-size: 0.95rem; }
+	}
+</style>

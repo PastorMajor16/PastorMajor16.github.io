@@ -1,0 +1,56 @@
+---
+// Contenu de la page Contact (FR et EN).
+// Les liens viennent de src/data/profil.ts : s'ils sont vides, on affiche « Bientôt disponible ».
+import { contact, contactTextes } from '../../data/profil';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; titre: string }
+const { lang, titre } = Astro.props;
+const c = contactTextes[lang];
+
+const liens = [
+	{ label: c.email, href: contact.email ? `mailto:${contact.email}` : '', texte: contact.email },
+	{ label: c.linkedin, href: contact.linkedin, texte: contact.linkedin.replace(/^https?:\/\/(www\.)?/, '') },
+	{ label: c.github, href: contact.github, texte: contact.github.replace(/^https?:\/\/(www\.)?/, '') },
+];
+const cv = contact.cv[lang];
+---
+
+<h1>{titre}</h1>
+<p class="intro">{c.intro}</p>
+
+<ul class="liens">
+	{liens.map((l) => (
+		<li>
+			<span class="label">{l.label}</span>
+			{l.href ? <a href={l.href}>{l.texte}</a> : <span class="bientot">{c.bientot}</span>}
+		</li>
+	))}
+</ul>
+
+{cv ? <a class="btn" href={cv} download>{c.cv}</a> : <p class="bientot">{c.cv} : {c.bientot}</p>}
+
+<style>
+	.intro { font-size: 1.1rem; color: var(--texte-doux); max-width: 40rem; }
+	.liens { list-style: none; padding: 0; margin: 2rem 0; max-width: 36rem; }
+	.liens li {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.9rem 0;
+		border-bottom: 1px solid var(--bordure);
+		flex-wrap: wrap;
+	}
+	.label { font-weight: 600; color: var(--bleu); }
+	.bientot { color: var(--texte-doux); font-style: italic; }
+	.btn {
+		display: inline-block;
+		padding: 0.65rem 1.3rem;
+		border-radius: 0.5rem;
+		background: var(--vert);
+		color: #fff;
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.btn:hover { background: var(--bleu); color: #fff; }
+</style>

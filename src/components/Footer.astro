@@ -1,0 +1,27 @@
+---
+// Pied de page, identique sur toutes les pages.
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const annee = new Date().getFullYear();
+---
+
+<footer>
+	<p>© {annee} Kabir · {t('footer.made')}</p>
+</footer>
+
+<style>
+	footer {
+		border-top: 1px solid var(--bordure);
+		color: var(--texte-doux);
+		font-size: 0.9rem;
+		text-align: center;
+		padding: 1.5rem 1.25rem;
+	}
+	p { margin: 0; }
+</style>

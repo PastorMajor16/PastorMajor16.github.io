@@ -1,0 +1,42 @@
+---
+// Section « Mes structures » : NGI et K-Study.
+import { structures } from '../../data/profil';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = structures[lang];
+---
+
+<section class="structures">
+	<h2>{c.titre}</h2>
+	<p class="intro">{c.intro}</p>
+	<div class="grille">
+		{c.liste.map((s) => (
+			<article class="carte">
+				<h3>{s.nom}</h3>
+				<p class="role">{s.role}</p>
+				<p>{s.texte}</p>
+				<ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	.structures { margin-bottom: 3rem; }
+	.intro { color: var(--texte-doux); max-width: 46rem; }
+	.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
+	.carte {
+		background: var(--bleu);
+		color: #fff;
+		border-radius: 0.8rem;
+		padding: 1.4rem 1.5rem;
+	}
+	.carte h3 { color: #fff; margin: 0; font-size: 1.2rem; }
+	.role { color: #9fd9b9; font-weight: 600; font-size: 0.9rem; margin: 0.2rem 0 0.8rem; }
+	.carte p { margin-top: 0; }
+	ul { list-style: none; padding: 0; margin: 0; }
+	li { padding: 0.3rem 0 0.3rem 1.5rem; position: relative; }
+	li::before { content: '✔'; position: absolute; left: 0; color: #9fd9b9; font-weight: 700; }
+</style>

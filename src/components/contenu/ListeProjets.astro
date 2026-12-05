@@ -1,0 +1,134 @@
+---
+// Page « Projets » : filtres par domaine, cartes des projets, feuille de route.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { pageProjets } from '../../data/profil';
+import { routes, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = pageProjets[lang];
+
+// Tri : projets vedettes d'abord, puis réalisés, puis en cours, puis l'ordre choisi
+const rangStatut = { fait: 0, encours: 1, prevu: 2 };
+const projets = (await getCollection('projets')).sort(
+	(a, b) =>
+		Number(b.data.vedette) - Number(a.data.vedette) ||
+		rangStatut[a.data.statut] - rangStatut[b.data.statut] ||
+		a.data.ordre - b.data.ordre,
+);
+const domaines = Object.entries(c.domaines) as [keyof typeof c.domaines, string][];
+---
+
+<h1>{c.titre}</h1>
+<p class="intro">{c.intro}</p>
+
+<div class="filtres" role="group" aria-label={c.titre}>
+	<button type="button" data-filtre="tous" aria-pressed="true">{c.tous} ({projets.length})</button>
+	{domaines.map(([cle, nom]) => (
+		<button type="button" data-filtre={cle} aria-pressed="false">
+			{nom} ({projets.filter((p) => p.data.domaine === cle).length})
+		</button>
+	))}
+</div>
+
+<div class="grille">
+	{projets.map((p) => {
+		const d = p.data;
+		return (
+			<a class="carte" href={`${routes.projects[lang]}${p.id}/`} data-domaine={d.domaine}>
+				<div class={`visuel ${d.domaine}`}>
+					{d.image ? (
+						<Image src={d.image} alt={d.imageAlt?.[lang] ?? d.titre[lang]} width={600} loading="lazy" />
+					) : (
+						<span>{c.domaines[d.domaine]}</span>
+					)}
+					{d.vedette && <span class="etoile" aria-hidden="true">★</span>}
+				</div>
+				<div class="texte">
+					<div class="meta">
+						<span class={`statut ${d.statut}`}>{c.statuts[d.statut]}</span>
+						<span>{d.periode[lang]}</span>
+					</div>
+					<h2>{d.titre[lang]}</h2>
+					<p>{d.resume[lang]}</p>
+					<ul class="outils">{d.outils.slice(0, 4).map((o) => <li>{o}</li>)}</ul>
+					<span class="lien">{c.voir} →</span>
+				</div>
+			</a>
+		);
+	})}
+</div>
+
+<section class="feuille">
+	<h2>{c.feuilleTitre}</h2>
+	<p class="intro">{c.feuilleIntro}</p>
+	<div class="phases">
+		{c.feuille.map((ph) => (
+			<div class="phase">
+				<h3>{ph.phase}</h3>
+				<ul>{ph.projets.map((x) => <li>{x}</li>)}</ul>
+			</div>
+		))}
+	</div>
+</section>
+
+<script>
+	// Filtre : on masque les cartes qui ne sont pas du domaine choisi
+	const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
+	const cartes = document.querySelectorAll<HTMLElement>('.carte[data-domaine]');
+	boutons.forEach((b) =>
+		b.addEventListener('click', () => {
+			const f = b.dataset.filtre;
+			boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+			cartes.forEach((carte) => (carte.hidden = f !== 'tous' && carte.dataset.domaine !== f));
+		}),
+	);
+</script>
+
+<style>
+	.intro { color: var(--texte-doux); max-width: 46rem; font-size: 1.05rem; }
+	.filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+	.filtres button {
+		font: inherit; font-size: 0.9rem; cursor: pointer;
+		border: 1px solid var(--vert); background: #fff; color: var(--vert);
+		border-radius: 999px; padding: 0.35rem 0.9rem;
+	}
+	.filtres button[aria-pressed='true'] { background: var(--vert); color: #fff; }
+	.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.2rem; }
+	.carte {
+		display: flex; flex-direction: column; text-decoration: none; color: inherit;
+		border: 1px solid var(--bordure); border-radius: 0.8rem; overflow: hidden;
+		transition: transform 0.15s, box-shadow 0.15s;
+	}
+	.carte[hidden] { display: none; }
+	.carte:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgb(22 50 79 / 0.12); }
+	.visuel { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; }
+	.visuel img { width: 100%; height: 100%; object-fit: cover; }
+	.visuel span { color: #fff; font-weight: 700; font-size: 1.05rem; padding: 1rem; text-align: center; }
+	.visuel.reseaux { background: linear-gradient(135deg, #16324f, #2c6a9a); }
+	.visuel.ia-data-vr { background: linear-gradient(135deg, #3b2a6b, #7a5bc4); }
+	.visuel.gestion-se { background: linear-gradient(135deg, #1f6f4a, #4fae7f); }
+	.visuel.communication { background: linear-gradient(135deg, #8a3b12, #d9822b); }
+	.etoile {
+		position: absolute; top: 0.6rem; right: 0.6rem; background: #ffd34d; color: #5a4300 !important;
+		border-radius: 50%; width: 2rem; height: 2rem; display: grid; place-items: center; padding: 0 !important; font-size: 1rem !important;
+	}
+	.texte { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+	.meta { display: flex; gap: 0.6rem; align-items: center; font-size: 0.85rem; color: var(--texte-doux); flex-wrap: wrap; }
+	.statut { font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.6rem; }
+	.statut.fait { background: var(--vert); color: #fff; }
+	.statut.encours { background: #fff4d6; color: #8a5a00; }
+	.statut.prevu { background: #eef1f5; color: var(--texte-doux); }
+	.texte h2 { font-size: 1.1rem; margin: 0.2rem 0 0; color: var(--bleu); }
+	.texte p { margin: 0; color: var(--texte-doux); font-size: 0.95rem; }
+	.outils { list-style: none; padding: 0; margin: 0.3rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+	.outils li { background: var(--vert-clair); color: var(--vert); border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.8rem; }
+	.lien { margin-top: auto; padding-top: 0.5rem; color: var(--vert); font-weight: 600; font-size: 0.9rem; }
+	.feuille { margin-top: 3.5rem; }
+	.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+	.phase { background: #f6f8fa; border-radius: 0.8rem; padding: 1rem 1.1rem; border-top: 4px solid #c3cdd8; }
+	.phase h3 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--bleu); }
+	.phase ul { margin: 0; padding-left: 1.1rem; color: var(--texte-doux); font-size: 0.92rem; }
+	.phase li { margin-bottom: 0.3rem; }
+</style>

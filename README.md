@@ -1,43 +1,98 @@
-# Astro Starter Kit: Minimal
+# Site portfolio de Kabir (projet 20 du programme) ⭐
 
-```sh
-npm create astro@latest -- --template minimal
-```
+## Objectif
+Un site bilingue (FR/EN) qui présente tous les projets du labo, avec une version adaptée aux candidatures de doctorat.
+Fil conducteur : *la technologie au service de la gestion de projet, du suivi-évaluation et du développement durable.*
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Outils / technos
+- **Astro** (générateur de site statique), modèle `minimal`
+- Node.js + npm
+- Git, puis GitHub Pages pour la mise en ligne (gratuit)
 
-## 🚀 Project Structure
+## Structure prévue
+| Page | FR | EN |
+|---|---|---|
+| Accueil | `/` | `/en/` |
+| À propos | `/a-propos` | `/en/about` |
+| Projets | `/projets` | `/en/projects` |
+| Version doctorat | `/doctorat` | `/en/phd` |
+| Contact | `/contact` | `/en/contact` |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Commandes
+| Commande | Ce qu'elle fait |
+|---|---|
+| `npm run dev` | Lance le site sur le PC → http://localhost:4321 |
+| `npm run build` | Fabrique le site final dans `dist/` |
+| `npm run preview` | Affiche le site final avant la mise en ligne |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Étapes
+- [x] **Étape 1** : création du projet Astro (2026-12-05) — capture `captures/01-astro-demarrage.png`
+- [x] **Étape 2** : structure bilingue (i18n) + mise en page commune (en-tête, menu, pied de page) (2026-12-05) — captures `02` et `03`
+- [x] **Étape 3** : contenu des pages (accueil, à propos, contact) (2026-12-05) — captures `05` à `08`
+  - Infos reprises de mes CV (nom, e-mail, LinkedIn, parcours, art oratoire, prix) ; le CV anglais est dans `public/`.
+  - Volontairement non publiés : téléphone, adresse, références (données d'autres personnes).
+  - Chaque domaine de l'accueil liste des exemples de projets avec un statut : Réalisé / En cours / À venir.
+  - Section « Mes structures » sur l'accueil : NGI (acquisition de matériel pour les entreprises) et K-Study (études en Chine).
+  - ⏳ À compléter : chiffres exacts NGI / K-Study, photos du matériel livré, des étudiants et des conférences, photos/vidéos d'art oratoire et de coaching (à déposer dans `medias-a-trier/`), GitHub, CV en français.
+- [x] **Étape 3 bis** : médias reçus via WeChat (2026-12-05) — captures `09` et `10`
+  - Portrait sur l’accueil ; galerie « Prix & distinctions » (8 trophées + photo de groupe) sur « À propos ».
+  - Images placées dans `src/assets/` : Astro les convertit en WebP (18 Mo de PNG → moins de 400 Ko).
+  - Carte NGI enrichie à partir des devis (types de matériel seulement : jamais de prix ni de noms de clients).
+  - Jury AEBM (Rabat, 2026) ajouté dans « Art oratoire ».
+- [x] **Étape 4** : page « Projets » (2026-12-05) — captures `12` et `13`
+  - 9 fiches dans `src/content/projets/` : portail captif (labo + CODEC), cloud privé, 1CA, MT180, VR Master, 2 vlogs, ce site.
+  - Filtres par domaine, badges Réalisé / En cours, projets vedettes (★) en premier.
+  - Une page par fiche, en FR (`/projets/<id>/`) et en EN (`/en/projects/<id>/`) ; le bouton de langue garde la même fiche.
+  - « Feuille de route 2027 » : les projets à venir du programme (dans `profil.ts`).
+  - **Ajouter un projet terminé** : copier une fiche `.md`, changer le texte et le `statut`, mettre l’image dans `images/`, puis `npm run build`.
+- [x] **Étape 4 bis** : galerie « Formations & coaching » sur « À propos » (2026-12-05) — capture `11`
+  - Un seul composant `Galerie.astro` sert pour les trophées (vignettes en hauteur) et les formations (vignettes en largeur).
+  - Légendes volontairement sans lieu ni année (dates inconnues). ⏳ À compléter : vidéos.
+- [x] **Étape 4 ter** : nouveaux médias WeChat + Facebook (2026-12-05) — captures `14` et `15`
+  - 97 images récupérées en clair depuis WeChat (historique « Media » → Select → Save), triées dans `medias-a-trier/`.
+  - Galerie NGI sur l’accueil (8 exemples de matériel sourcé + visite fournisseur) ; galerie « Conférences & interventions » (affiches entières, format `affiche`) sur « À propos ».
+  - Palmarès complet repris des anciens CV et de l’affiche « Qui est Cheick Abdoul-Kabir ? ».
+- [x] **Étape 5** : version doctorat (2026-12-05) — captures `16` (FR) et `17` (EN)
+  - Pensée pour un futur directeur de thèse : positionnement, 3 pistes de recherche (présentées comme des directions, pas un sujet figé), expérience de recherche et de terrain, communication scientifique et enseignement, compétences méthodologiques (avec ce qui est « en apprentissage » ou « prévu »), distinctions, CV à télécharger.
+  - Contenu dans `doctorat` (`profil.ts`), composant `Doctorat.astro`.
+- [x] **Étape 5 bis** : finitions (2026-12-05)
+  - Aperçu de partage (LinkedIn, WhatsApp, Facebook) : `public/og-image.png` (1200×630) + balises `og:` dans `Base.astro`. Les adresses deviendront complètes quand `site` sera rempli à l’étape 6.
+  - Icône d’onglet « K » (`favicon.svg` + `favicon.ico`).
+  - Page 404 bilingue (`src/pages/404.astro`).
+  - Vidéos compressées pour le web (`public/videos/`, H.264, lecture au clic) : section « En vidéo » sur « À propos » et lecteur dans les fiches des 2 vlogs.
+- [ ] **Étape 6** : mise en ligne sur GitHub Pages
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Ce que j'ai appris
+- Étape 1 : `npm create astro` crée un projet prêt à l'emploi ; chaque fichier de `src/pages/` devient une page du site.
+- Étape 2 :
+  - `astro.config.mjs` → bloc `i18n` : le français est la langue par défaut (`/`), l'anglais est sous `/en/`.
+  - `src/i18n/ui.ts` → tous les textes communs FR/EN + la table des adresses de chaque page ; la fonction `t('nav.home')` donne le bon texte selon la langue.
+  - `src/layouts/Base.astro` → la **mise en page** commune : chaque page l'utilise et place son contenu dans le `<slot />`.
+  - `src/components/` → **composants** réutilisables (`Header`, `Footer`).
+  - Le bouton de langue envoie vers **la même page** dans l'autre langue (ex. `/a-propos/` ↔ `/en/about/`).
+  - Une règle CSS `@media` adapte le menu aux téléphones.
+- Étape 3 :
+  - **Séparer le contenu de la présentation** : tous mes textes (FR/EN) sont dans `src/data/profil.ts` ; les composants de `src/components/contenu/` les affichent.
+  - Une page FR et sa page EN utilisent **le même composant** avec `lang="fr"` ou `lang="en"` : la mise en forme n'est écrite qu'une fois.
+  - `.map()` sert à afficher une liste (cartes, frise, pastilles) à partir d'un tableau de données.
+  - Si un lien de contact est vide, la page affiche « Bientôt disponible » au lieu d'un lien cassé.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- Étape 3 bis :
+  - Une image mise dans `src/assets/` et affichée avec `<Image />` (de `astro:assets`) est **optimisée automatiquement** : redimensionnée et convertie en WebP.
+  - `import.meta.glob` charge toutes les photos d’un dossier d’un coup ; le nom du fichier relie chaque photo à son texte dans `profil.ts`.
+  - Un **composant réutilisable** reçoit ses données en paramètre (`donnees`, `format`) : une seule mise en forme pour plusieurs galeries.
+- Étape 4 :
+  - Une **collection de contenu** (`src/content.config.ts`) : chaque fichier `.md` est une fiche, et un **schéma** (zod) vérifie qu’il ne manque rien (titre FR/EN, statut, domaine…). Une faute dans une fiche bloque la construction avec un message clair.
+  - `getStaticPaths()` dans `src/pages/projets/[id].astro` crée **une page par fiche** automatiquement.
+  - Un petit `<script>` suffit pour les filtres : il masque les cartes qui ne correspondent pas au domaine choisi.
+  - Après avoir ajouté `content.config.ts`, il faut **redémarrer** `npm run dev` pour que la collection soit vue.
+- Étape 5 :
+  - Une même personne, deux publics : la page Doctorat réutilise les données du site mais **change l’ordre** (recherche d’abord, preuves ensuite) et le ton.
+  - L’attribut `download` sur un lien propose directement le téléchargement du PDF.
+- Étape 5 bis :
+  - Les balises **Open Graph** (`og:title`, `og:image`…) décident de ce qui s’affiche quand on partage un lien.
+  - `preload="none"` : la vidéo ne se télécharge que si on clique dessus, la page reste rapide.
+  - `-movflags +faststart` (ffmpeg) : la vidéo peut commencer avant d’être entièrement téléchargée.
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Captures
+Voir le dossier [`captures/`](captures/).

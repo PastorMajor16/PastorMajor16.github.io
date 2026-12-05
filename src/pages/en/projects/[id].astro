@@ -1,0 +1,19 @@
+---
+// Une page par fiche de src/content/projets/ (même identifiant en FR et en EN)
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import FicheProjet from '../../../components/contenu/FicheProjet.astro';
+import { routes } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+	const projets = await getCollection('projets');
+	return projets.map((projet) => ({ params: { id: projet.id }, props: { projet } }));
+}
+
+const { projet } = Astro.props as { projet: CollectionEntry<'projets'> };
+const alt = { fr: `${routes.projects.fr}${projet.id}/`, en: `${routes.projects.en}${projet.id}/` };
+---
+
+<Base lang="en" page="projects" title={projet.data.titre.en} alt={alt} description={projet.data.resume.en}>
+	<FicheProjet lang="en" projet={projet} />
+</Base>

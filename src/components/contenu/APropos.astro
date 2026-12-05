@@ -1,0 +1,134 @@
+---
+// Contenu de la page « À propos » (FR et EN).
+import { aPropos, trophees, formations, conferences } from '../../data/profil';
+import type { Lang } from '../../i18n/ui';
+import Galerie from './Galerie.astro';
+import Videos from './Videos.astro';
+
+interface Props { lang: Lang; titre: string }
+const { lang, titre } = Astro.props;
+const c = aPropos[lang];
+---
+
+<h1>{titre}</h1>
+<p class="intro">{c.intro}</p>
+
+<section>
+	<h2>{c.rechercheTitre}</h2>
+	<ul class="pastilles fortes">{c.recherche.map((x) => <li>{x}</li>)}</ul>
+</section>
+
+<section>
+	<h2>{c.formationTitre}</h2>
+	<ol class="frise">
+		{c.formation.map((f) => (
+			<li>
+				<span class="periode">{f.periode}</span>
+				<strong>{f.titre}</strong>
+				<span class="lieu">{f.lieu}</span>
+				{f.texte && <span class="detail">{f.texte}</span>}
+			</li>
+		))}
+	</ol>
+</section>
+
+<section>
+	<h2>{c.experienceTitre}</h2>
+	<ol class="frise">
+		{c.experience.map((e) => (
+			<li>
+				<span class="periode">{e.periode}</span>
+				<strong>{e.titre}</strong>
+				<span class="lieu">{e.lieu}</span>
+				<span class="detail">{e.texte}</span>
+			</li>
+		))}
+	</ol>
+</section>
+
+<section>
+	<h2>{c.realisationsTitre}</h2>
+	<ul class="coches">{c.realisations.map((x) => <li>{x}</li>)}</ul>
+</section>
+
+<section class="encadre">
+	<h2>{c.oratoireTitre}</h2>
+	<ul class="coches">{c.oratoire.map((x) => <li>{x}</li>)}</ul>
+</section>
+
+<Videos lang={lang} />
+
+<Galerie donnees={formations} lang={lang} format="paysage" />
+
+<Galerie donnees={conferences} lang={lang} format="affiche" />
+
+<section>
+	<h2>{c.engagementTitre}</h2>
+	<div class="grille">
+		{c.engagement.map((e) => (
+			<article class="carte">
+				<h3>{e.titre}</h3>
+				<p>{e.texte}</p>
+			</article>
+		))}
+	</div>
+</section>
+
+<section>
+	<h2>{c.distinctionsTitre}</h2>
+	<ul class="coches">{c.distinctions.map((x) => <li>{x}</li>)}</ul>
+</section>
+
+<Galerie donnees={trophees} lang={lang} format="portrait" />
+
+<div class="deux">
+	<section>
+		<h2>{c.competencesTitre}</h2>
+		<ul class="pastilles">{c.competences.map((x) => <li>{x}</li>)}</ul>
+	</section>
+	<section>
+		<h2>{c.outilsTitre}</h2>
+		<ul class="pastilles">{c.outils.map((x) => <li>{x}</li>)}</ul>
+	</section>
+	<section>
+		<h2>{c.languesTitre}</h2>
+		<ul>{c.langues.map((x) => <li>{x}</li>)}</ul>
+	</section>
+	<section>
+		<h2>{c.loisirsTitre}</h2>
+		<ul>{c.loisirs.map((x) => <li>{x}</li>)}</ul>
+	</section>
+</div>
+
+<style>
+	section { margin-bottom: 2.5rem; }
+	.intro { font-size: 1.1rem; color: var(--texte-doux); max-width: 46rem; }
+	.frise { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--vert); }
+	.frise li { padding: 0 0 1.3rem 1.2rem; position: relative; display: flex; flex-direction: column; }
+	.frise li::before {
+		content: '';
+		position: absolute;
+		left: -0.5rem;
+		top: 0.35rem;
+		width: 0.7rem;
+		height: 0.7rem;
+		border-radius: 50%;
+		background: var(--vert);
+	}
+	.periode { color: var(--vert); font-weight: 600; font-size: 0.9rem; }
+	.lieu { color: var(--bleu); font-size: 0.95rem; }
+	.detail { color: var(--texte-doux); font-size: 0.95rem; }
+	.coches { list-style: none; padding: 0; margin: 0; }
+	.coches li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; }
+	.coches li::before { content: '✔'; position: absolute; left: 0; color: var(--vert); font-weight: 700; }
+	.encadre { background: var(--vert-clair); border-radius: 0.8rem; padding: 1.3rem 1.5rem; }
+	.encadre h2 { margin-top: 0; }
+	.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+	.carte { border: 1px solid var(--bordure); border-radius: 0.6rem; padding: 1rem 1.2rem; }
+	.carte h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+	.carte p { margin: 0; color: var(--texte-doux); }
+	.pastilles { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.pastilles li { background: var(--vert-clair); color: var(--vert); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.95rem; }
+	.pastilles.fortes li { background: var(--vert); color: #fff; }
+	.deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 2rem; }
+</style>

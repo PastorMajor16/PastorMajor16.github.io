@@ -1,0 +1,60 @@
+---
+// Mise en page commune : toutes les pages du site passent par ici.
+// Elle ajoute le <head>, l'en-tête, le pied de page et les styles.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { routes, useTranslations, type Lang, type PageKey } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+	lang: Lang;
+	page: PageKey;
+	title: string;
+	// Adresses FR/EN de cette page précise (ex. une fiche projet) ; sinon on prend celles du menu
+	alt?: Record<Lang, string>;
+	// Phrase de résumé pour Google et l’aperçu de partage (sinon : le slogan du site)
+	description?: string;
+}
+
+const { lang, page, title, alt = routes[page], description } = Astro.props;
+const t = useTranslations(lang);
+const desc = description ?? t('site.tagline');
+// Adresses complètes (nécessaires pour l’aperçu de partage) : `site` sera rempli à l’étape 6 (mise en ligne)
+const absolu = (chemin: string) => (Astro.site ? new URL(chemin, Astro.site).href : chemin);
+const pageTitle = `${title} · ${t('site.name')}`;
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={desc} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<!-- Indique aux moteurs de recherche la version de la page dans l'autre langue -->
+		<link rel="alternate" hreflang="fr" href={alt.fr} />
+		<link rel="alternate" hreflang="en" href={alt.en} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{pageTitle}</title>
+		<!-- Aperçu quand on partage le lien (LinkedIn, WhatsApp, Facebook…) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={desc} />
+		<meta property="og:image" content={absolu('/og-image.png')} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:url" content={absolu(Astro.url.pathname)} />
+		<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" content="#16324f" />
+	</head>
+	<body>
+		<Header lang={lang} page={page} alt={alt} />
+		<main>
+			<slot />
+		</main>
+		<Footer lang={lang} />
+	</body>
+</html>

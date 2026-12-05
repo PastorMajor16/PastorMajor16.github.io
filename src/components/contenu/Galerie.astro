@@ -1,0 +1,63 @@
+---
+// Galerie photo réutilisable (trophées, formations…).
+// Les photos sont dans src/assets/ et optimisées par Astro (<Image />, WebP).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Lang } from '../../i18n/ui';
+
+interface Photo { fichier: string; titre: string; detail?: string }
+interface Donnees { titre: string; intro: string; groupe?: Photo; liste: Photo[] }
+interface Props {
+	donnees: Record<Lang, Donnees>;
+	lang: Lang;
+	format?: 'portrait' | 'paysage' | 'affiche'; // forme des vignettes (affiche = image entière, sans recadrage)
+}
+const { donnees, lang, format = 'paysage' } = Astro.props;
+const c = donnees[lang];
+
+// Toutes les images de src/assets/ ; on retrouve une photo par son nom de fichier
+const fichiers = import.meta.glob<{ default: ImageMetadata }>('../../assets/**/*.{png,jpg,jpeg}', { eager: true });
+const photo = (nom: string) => Object.entries(fichiers).find(([chemin]) => chemin.includes(`/${nom}.`))?.[1].default;
+const groupe = c.groupe && photo(c.groupe.fichier);
+---
+
+<section class={`galerie ${format}`}>
+	<h2>{c.titre}</h2>
+	<p class="intro">{c.intro}</p>
+	{groupe && c.groupe && (
+		<figure class="grande">
+			<Image src={groupe} alt={c.groupe.titre} widths={[640, 1200]} sizes="(max-width: 64rem) 100vw, 64rem" />
+			<figcaption><strong>{c.groupe.titre}</strong></figcaption>
+		</figure>
+	)}
+	<div class="grille">
+		{c.liste.map((t) => {
+			const img = photo(t.fichier);
+			return (
+				<figure>
+					{img && <Image src={img} alt={t.titre} width={500} loading="lazy" />}
+					<figcaption><strong>{t.titre}</strong>{t.detail && <span>{t.detail}</span>}</figcaption>
+				</figure>
+			);
+		})}
+	</div>
+</section>
+
+<style>
+	.galerie { margin-bottom: 2.5rem; }
+	.intro { color: var(--texte-doux); max-width: 46rem; }
+	.grille { display: grid; gap: 1rem; }
+	.portrait .grille { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+	.paysage .grille { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+	figure { margin: 0; background: #0b1a2b; border-radius: 0.8rem; overflow: hidden; display: flex; flex-direction: column; }
+	figure.grande { margin-bottom: 1rem; }
+	figure img { width: 100%; height: auto; object-fit: cover; }
+	.portrait .grille img { aspect-ratio: 3 / 4; }
+	.paysage .grille img { aspect-ratio: 4 / 3; }
+	.affiche .grille { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); align-items: start; }
+	.affiche .grille img { object-fit: contain; background: #fff; }
+	.grande img { max-height: 32rem; object-fit: cover; }
+	figcaption { padding: 0.7rem 0.9rem 0.9rem; color: #fff; display: flex; flex-direction: column; gap: 0.2rem; }
+	figcaption strong { font-size: 0.95rem; }
+	figcaption span { font-size: 0.85rem; color: #b9c7d6; }
+</style>
