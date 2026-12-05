@@ -16,7 +16,7 @@ const menu: PageKey[] = ['home', 'about', 'projects', 'phd', 'contact'];
 
 <header>
 	<div class="barre">
-		<a class="nom" href={routes.home[lang]}>{t('site.name')}</a>
+		<a class="nom" href={routes.home[lang]}><img class="logo" src="/marque/logo-cak.svg" alt="" width="34" height="34" />{t('site.name')}</a>
 
 		<nav aria-label="Menu">
 			{menu.map((key) => (
@@ -50,6 +50,9 @@ const menu: PageKey[] = ['home', 'about', 'projects', 'phd', 'contact'];
 		flex-wrap: wrap;
 	}
 	.nom {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
 		font-weight: 700;
 		font-size: 1.2rem;
 		color: var(--bleu);
@@ -87,4 +90,6 @@ const menu: PageKey[] = ['home', 'about', 'projects', 'phd', 'contact'];
 		.barre { justify-content: space-between; gap: 0.6rem 1rem; }
 		nav { order: 3; flex-basis: 100%; gap: 0.9rem; font-size: 0.95rem; }
 	}
+	.logo { width: 2.1rem; height: 2.1rem; display: block; transition: transform 0.4s; }
+	.nom:hover .logo { transform: rotate(-12deg) scale(1.08); }
 </style>

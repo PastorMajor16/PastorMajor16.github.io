@@ -82,6 +82,12 @@ Fil conducteur : *la technologie au service de la gestion de projet, du suivi-é
   - Accueil en mode sombre (`src/styles/cine.css`) : panneaux en verre, coins de visée, étiquettes HUD, chiffres holographiques ; titres « glitch », curseur en viseur.
   - **Son** (`src/scripts/son.ts`) : nappe futuriste et effets synthétisés en direct (Web Audio, aucun fichier), coupé par défaut, bouton 🔊 en bas à gauche, choix mémorisé.
 
+- [x] **Étape 10** : logo personnel C · A · K (2026-12-05)
+  - Médaillon « 4B » : C rouge, A et K bleu nuit qui partagent la même tige, le A traverse le C et l’anneau (espaces aux croisements), barre du A gravée.
+  - Fichiers officiels dans `marque-kabir/` : SVG maître + variantes fond bleu nuit et fond rouge, PNG transparents (512, 1024, 2048), photos de profil Facebook 1080 × 1080 (blanc et bleu nuit).
+  - Sur le site : icône d’onglet, en-tête, intro d’ouverture (`public/marque/logo-cak.svg`).
+  - Toutes les propositions intermédiaires sont gardées dans `medias-a-trier/logo-propositions/` (hors Git).
+
 ## Mettre le site à jour (après une modification)
 ```
 npm run build          # vérifier qu’il n’y a pas d’erreur

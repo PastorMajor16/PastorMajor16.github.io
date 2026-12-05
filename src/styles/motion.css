@@ -15,10 +15,7 @@ html.intro #intro {
 	display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
 	background: var(--bleu); color: #fff;
 }
-.intro-k {
-	display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 1.4rem;
-	background: var(--vert); font-size: 3.6rem; font-weight: 800;
-}
+.intro-k { width: 9rem; height: 9rem; display: block; filter: drop-shadow(0 0 30px rgb(255 255 255 / 0.25)); }
 .intro-nom { display: flex; overflow: hidden; font-weight: 700; letter-spacing: 0.18em; font-size: clamp(0.8rem, 2.6vw, 1.2rem); }
 .intro-nom span { display: inline-block; }
 .intro-barre { width: min(18rem, 60vw); height: 3px; background: #ffc93c; transform: scaleX(0); transform-origin: left; }
