@@ -88,6 +88,27 @@ Fil conducteur : *la technologie au service de la gestion de projet, du suivi-é
   - Sur le site : icône d’onglet, en-tête, intro d’ouverture (`public/marque/logo-cak.svg`).
   - Toutes les propositions intermédiaires sont gardées dans `medias-a-trier/logo-propositions/` (hors Git).
 
+- [x] **Étape 11** : nouveau thème « Nuit-Mosaïque » choisi sur prototypes (2026-12-05) — captures `37` à `40`
+  - 3 maquettes (clair, nuit, mosaïque) → Kabir garde **nuit + mosaïque fusionnés** : fond nuit, tuiles rouge / jaune / bleu, coins très arrondis, textes grands.
+  - Inspiration : vidéos TikTok de motion design regardées ensemble (particules, mots géants, scènes par couleur, carrousels 3D).
+  - Prototypes de travail dans `medias-a-trier/design-propositions/` (hors Git).
+- [x] **Étape 12** : transitions et effets spectaculaires (2026-12-05) — captures `40` et `42`
+  - Boîte à effets `src/scripts/nuit/effets.js` : 8 entrées (tombe « BIM », fusée, avion, tampon, explosion de lettres, panneau d’aéroport, rideau, décodage) ; chaque bloc **entre** en arrivant et **sort** en partant.
+  - Intro 3D `intro3d.js` : 500 fragments qui se reconstituent en logo C·A·K métallique, flash, nom dans un cadre tricolore (police **Unbounded**).
+  - Mots géants Entrepreneur → Ingénieur → Orateur (3 transitions différentes), **salle des trophées** sur plateau 3D, **galerie** en carrousel 3D qu’on fait tourner à la souris, affiches de conférences en **éventail**.
+- [x] **Étape 13** : globe « Mes trajets » (2026-12-05) — capture `43`
+  - `globe-trajets.js` : vraies cartes du **Burkina** (41 villes) et de la **Chine** (84 villes, région par région), chaque ville avec sa spécialité, **avion** sur la ligne rouge Ouaga → Shanghai.
+  - Cartes tirées de Natural Earth par `scripts/generer-carte-pays.mjs` (vérifie aussi que chaque ville tombe dans son pays) ; villes FR/EN dans `src/data/villes.json`.
+- [x] **Étape 14** : contenu réécrit et « Sept métiers » (2026-12-05) — capture `44`
+  - Nouvelle accroche : « Je conçois des solutions, je porte des idées, je relie deux mondes. »
+  - 7 métiers tirés du CV (réseaux & cybersécurité, VR & numérique, technico-commercial, achats & sourcing, management de projet & S&E, marketing & communication, art oratoire & accompagnement), chacun avec une **mini-vidéo animée** dessinée en code (`animations-metiers.js`).
+  - 12 chiffres, toujours au format « plus de » (règle de Kabir) : 500+ formés, 50+ conférences, 10+ jurys, 50+ étudiants, 100+ commandes, 50+ clients…
+- [x] **Étape 15** : intégration au site et mise en ligne (2026-12-05)
+  - Accueil : gabarit `layouts/Nuit.astro` (sans `ClientRouter`, chargement complet) + `components/contenu/AccueilNuit.astro` ; tous les textes FR/EN dans `src/data/accueil.ts`.
+  - Autres pages passées au même thème : `styles/nuit-pages.css`, en-tête en pilule, page **Contact** en tuiles.
+  - Contacts publiés à la demande de Kabir : e-mail, Facebook personnel (à son nom), WhatsApp Burkina et Chine. Comptes d’entreprise retirés.
+  - ⏳ À venir : TikTok personnel, autres affiches, témoignages, événements comme maître de cérémonie.
+
 ## Mettre le site à jour (après une modification)
 ```
 npm run build          # vérifier qu’il n’y a pas d’erreur
@@ -144,6 +165,12 @@ Suivre la publication : onglet **Actions** du dépôt sur GitHub.
   - **Post-traitement** (EffectComposer) : l’image 3D passe par des filtres comme au cinéma ; l’ordre compte (le grain doit venir après la conversion des couleurs, sinon voile gris).
   - **Web Audio** : on fabrique le son avec des oscillateurs, des filtres et du bruit ; les navigateurs exigent un clic avant de jouer un son.
   - Un navigateur en arrière-plan (onglet masqué, capture « headless ») met les animations en pause : il faut tester avec la page visible.
+- Étapes 11 à 15 :
+  - **Prototyper avant de coder** : une page HTML seule permet de tester un thème en quelques minutes, puis on le transpose dans Astro une fois validé.
+  - Une **timeline GSAP pilotée par le défilement** (`scrub`) transforme la molette en télécommande : on avance ou recule dans l’animation.
+  - Une **carte réelle sur un globe** : on convertit latitude/longitude en coordonnées 3D, et un test « point dans un polygone » vérifie qu’une ville est bien dans son pays.
+  - Le **canvas 2D** suffit pour de petites « vidéos » légères, à mes couleurs et traduisibles, au lieu de fichiers vidéo lourds.
+  - Une page sans `ClientRouter` est chargée en entier par Astro : plus simple et plus sûr pour une page très riche en 3D.
 
 ## Captures
 Voir le dossier [`captures/`](captures/).
