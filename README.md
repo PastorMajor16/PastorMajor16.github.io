@@ -65,6 +65,11 @@ Fil conducteur : *la technologie au service de la gestion de projet, du suivi-é
   - Déploiement automatique : `.github/workflows/deploy.yml` construit et publie le site à chaque `git push` sur `main` (1 à 2 minutes).
   - `site` rempli dans `astro.config.mjs` → plan du site (`/sitemap-index.xml`), `robots.txt` et aperçu de partage avec adresses complètes.
 
+- [x] **Étape 7** : motion design « dynamique et spectaculaire » (2026-12-05)
+  - Moteur unique `src/scripts/motion.ts` (GSAP 3.15 : ScrollTrigger, SplitText, Flip) + styles `src/styles/motion.css`.
+  - Intro « K » (1re visite), titres qui montent lettre par lettre, portrait à anneau tournant, formes floues animées, bandeau de mots-clés réactif au défilement, compteurs, apparitions en cascade, images en rideau, frise qui se dessine, cartes en 3D et boutons aimantés (ordinateur), curseur personnalisé, barre de progression, en-tête qui se cache, galerie NGI en défilement horizontal (ordinateur), filtre des projets animé (Flip), transitions entre pages (`ClientRouter`).
+  - Accessibilité : rien ne bouge si l’appareil demande « réduire les animations » ; contenu toujours lisible sans JavaScript.
+
 ## Mettre le site à jour (après une modification)
 ```
 npm run build          # vérifier qu’il n’y a pas d’erreur
@@ -109,6 +114,10 @@ Suivre la publication : onglet **Actions** du dépôt sur GitHub.
   - **GitHub Pages** héberge gratuitement un site statique ; un dépôt nommé `<compte>.github.io` donne l’adresse courte à la racine.
   - **GitHub Actions** : un fichier `.yml` décrit les étapes (récupérer le code → construire avec Astro → publier) qui s’exécutent à chaque envoi.
   - Les dossiers `medias-a-trier/` et `notes/` restent sur le PC (`.gitignore`) : rien de privé n’est publié.
+- Étape 7 :
+  - `gsap.matchMedia()` permet d’activer un effet seulement sur grand écran ou avec une souris, et de l’annuler proprement sinon.
+  - Avec les transitions de page d’Astro, les scripts se relancent sur l’événement `astro:page-load` (et on nettoie tout sur `astro:before-swap`).
+  - `prefers-reduced-motion` : respecter ce réglage est une règle d’accessibilité de base.
 
 ## Captures
 Voir le dossier [`captures/`](captures/).

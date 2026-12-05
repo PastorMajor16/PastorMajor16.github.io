@@ -5,6 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { routes, useTranslations, type Lang, type PageKey } from '../i18n/ui';
 import '../styles/global.css';
+import '../styles/motion.css';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
 	lang: Lang;
@@ -49,12 +51,30 @@ const pageTitle = `${title} · ${t('site.name')}`;
 		<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="theme-color" content="#16324f" />
+		<!-- Transitions animées entre les pages, sans rechargement complet -->
+		<ClientRouter />
+		<!-- Avant tout affichage : active le mode animé (sauf « mouvement réduit ») et l'intro à la 1re visite -->
+		<script is:inline>
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				document.documentElement.classList.add('motion');
+				if (!sessionStorage.getItem('intro-vue')) document.documentElement.classList.add('intro');
+			}
+		</script>
 	</head>
 	<body>
+		<!-- Intro animée (affichée une seule fois par visite) -->
+		<div id="intro" aria-hidden="true">
+			<span class="intro-k">K</span>
+			<span class="intro-nom">{[...'CHEICK ABDOUL-KABIR OUEDRAOGO'].map((l) => <span>{l === ' ' ? ' ' : l}</span>)}</span>
+			<span class="intro-barre"></span>
+		</div>
 		<Header lang={lang} page={page} alt={alt} />
-		<main>
+		<main transition:animate="slide">
 			<slot />
 		</main>
 		<Footer lang={lang} />
+		<script>
+			import '../scripts/motion';
+		</script>
 	</body>
 </html>

@@ -11,8 +11,9 @@ interface Props {
 	donnees: Record<Lang, Donnees>;
 	lang: Lang;
 	format?: 'portrait' | 'paysage' | 'affiche'; // forme des vignettes (affiche = image entière, sans recadrage)
+	horizontale?: boolean; // défilement horizontal au scroll (ordinateur), géré par scripts/motion.ts
 }
-const { donnees, lang, format = 'paysage' } = Astro.props;
+const { donnees, lang, format = 'paysage', horizontale = false } = Astro.props;
 const c = donnees[lang];
 
 // Toutes les images de src/assets/ ; on retrouve une photo par son nom de fichier
@@ -21,16 +22,23 @@ const photo = (nom: string) => Object.entries(fichiers).find(([chemin]) => chemi
 const groupe = c.groupe && photo(c.groupe.fichier);
 ---
 
-<section class={`galerie ${format}`}>
+<section class:list={['galerie', format, { horizontale }]}>
 	<h2>{c.titre}</h2>
 	<p class="intro">{c.intro}</p>
-	{groupe && c.groupe && (
+	{groupe && c.groupe && !horizontale && (
 		<figure class="grande">
 			<Image src={groupe} alt={c.groupe.titre} widths={[640, 1200]} sizes="(max-width: 64rem) 100vw, 64rem" />
 			<figcaption><strong>{c.groupe.titre}</strong></figcaption>
 		</figure>
 	)}
 	<div class="grille">
+		{/* En mode horizontal, la grande photo devient la première vignette (plus large) de la bande */}
+		{groupe && c.groupe && horizontale && (
+			<figure class="large">
+				<Image src={groupe} alt={c.groupe.titre} width={900} loading="lazy" />
+				<figcaption><strong>{c.groupe.titre}</strong></figcaption>
+			</figure>
+		)}
 		{c.liste.map((t) => {
 			const img = photo(t.fichier);
 			return (
@@ -57,6 +65,8 @@ const groupe = c.groupe && photo(c.groupe.fichier);
 	.affiche .grille { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); align-items: start; }
 	.affiche .grille img { object-fit: contain; background: #fff; }
 	.grande img { max-height: 32rem; object-fit: cover; }
+	.horizontale .grille figure.large { grid-column: 1 / -1; }
+	.horizontale .grille figure.large img { aspect-ratio: 16 / 9; }
 	figcaption { padding: 0.7rem 0.9rem 0.9rem; color: #fff; display: flex; flex-direction: column; gap: 0.2rem; }
 	figcaption strong { font-size: 0.95rem; }
 	figcaption span { font-size: 0.85rem; color: #b9c7d6; }

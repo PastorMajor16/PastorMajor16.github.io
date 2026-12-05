@@ -74,16 +74,34 @@ const domaines = Object.entries(c.domaines) as [keyof typeof c.domaines, string]
 </section>
 
 <script>
-	// Filtre : on masque les cartes qui ne sont pas du domaine choisi
-	const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
-	const cartes = document.querySelectorAll<HTMLElement>('.carte[data-domaine]');
-	boutons.forEach((b) =>
-		b.addEventListener('click', () => {
-			const f = b.dataset.filtre;
-			boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-			cartes.forEach((carte) => (carte.hidden = f !== 'tous' && carte.dataset.domaine !== f));
-		}),
-	);
+	// Filtre : on masque les cartes qui ne sont pas du domaine choisi.
+	// Avec GSAP Flip, les cartes glissent jusqu'à leur nouvelle place.
+	import { gsap } from 'gsap';
+	import { Flip } from 'gsap/Flip';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	gsap.registerPlugin(Flip, ScrollTrigger);
+
+	// « astro:page-load » : se relance aussi après une transition de page
+	document.addEventListener('astro:page-load', () => {
+		const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
+		const cartes = document.querySelectorAll<HTMLElement>('.carte[data-domaine]');
+		const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		boutons.forEach((b) =>
+			b.addEventListener('click', () => {
+				const f = b.dataset.filtre;
+				const etat = Flip.getState(cartes);
+				boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+				cartes.forEach((carte) => (carte.hidden = f !== 'tous' && carte.dataset.domaine !== f));
+				if (reduit) return;
+				Flip.from(etat, {
+					duration: 0.7, ease: 'power3.inOut', absolute: true, scale: true,
+					onComplete: () => ScrollTrigger.refresh(), // la page a changé de hauteur
+					onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6 }),
+					onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.8, duration: 0.4 }),
+				});
+			}),
+		);
+	});
 </script>
 
 <style>

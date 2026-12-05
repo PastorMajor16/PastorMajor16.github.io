@@ -75,6 +75,7 @@ export const accueil = {
 			{ titre: 'Gestion de projet & suivi-évaluation', texte: 'Planification, coordination, indicateurs et aide à la décision, avec un cas réel : le projet de reboisement « Une Concession, Un Arbre ».', exemples: [['Projet de reboisement 1CA (AMP Sahel)','fait'],['« Ma Thèse en 180 secondes » 2023 (AUF)','fait'],['Cadre de suivi-évaluation 1CA','prevu'],['Outil d’aide à la décision multicritère (AHP)','prevu']] },
 			{ titre: 'Art oratoire & leadership', texte: 'Champion national de débat, coach, formateur, jury et maître de cérémonie : je sais expliquer, convaincre et fédérer.', exemples: [['Champion national de débat et d’art oratoire','fait'],['Finale internationale de débat à Beyrouth','fait'],['Conférences pour étudiants dans plusieurs domaines','fait'],['Coaching, formations et jurys de prise de parole','encours'],['Vlogs et création de contenu','encours'],['Personal branding LinkedIn','prevu']] },
 		],
+		bandeau: ['Gestion de projet', 'Suivi-évaluation', 'Aide à la décision', 'Réalité virtuelle', 'Réseaux & systèmes', 'Développement durable', 'Art oratoire', 'NGI · K-Study'],
 		chiffresTitre: 'En quelques chiffres',
 		chiffres: [
 			{ valeur: '2', texte: 'Masters en cours : technologie + gestion de projet' },
@@ -98,6 +99,7 @@ export const accueil = {
 			{ titre: 'Project management & M&E', texte: 'Planning, coordination, indicators and decision support, with a real case: the “Une Concession, Un Arbre” (One Compound, One Tree) reforestation project.', exemples: [['1CA reforestation project (AMP Sahel)','fait'],['“Ma Thèse en 180 secondes” 2023 (AUF)','fait'],['1CA monitoring & evaluation framework','prevu'],['Multi-criteria decision support tool (AHP)','prevu']] },
 			{ titre: 'Public speaking & leadership', texte: 'National debate champion, coach, trainer, jury member and master of ceremonies: I know how to explain, convince and unite.', exemples: [['National debate and public speaking champion','fait'],['International debate final in Beirut','fait'],['Talks for students in several fields','fait'],['Public speaking coaching, training and juries','encours'],['Vlogs and content creation','encours'],['LinkedIn personal branding','prevu']] },
 		],
+		bandeau: ['Project management', 'Monitoring & evaluation', 'Decision support', 'Virtual reality', 'Networks & systems', 'Sustainable development', 'Public speaking', 'NGI · K-Study'],
 		chiffresTitre: 'Key figures',
 		chiffres: [
 			{ valeur: '2', texte: 'Master’s degrees in progress: technology + project management' },
