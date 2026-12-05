@@ -18,12 +18,12 @@ html.intro #intro {
 .intro-k { width: 9rem; height: 9rem; display: block; filter: drop-shadow(0 0 30px rgb(255 255 255 / 0.25)); }
 .intro-nom { display: flex; overflow: hidden; font-weight: 700; letter-spacing: 0.18em; font-size: clamp(0.8rem, 2.6vw, 1.2rem); }
 .intro-nom span { display: inline-block; }
-.intro-barre { width: min(18rem, 60vw); height: 3px; background: #ffc93c; transform: scaleX(0); transform-origin: left; }
+.intro-barre { width: min(18rem, 60vw); height: 3px; background: #ffffff; transform: scaleX(0); transform-origin: left; }
 
 /* --- Barre de progression de lecture --- */
 #progression {
 	position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50;
-	background: linear-gradient(90deg, var(--vert), #ffc93c, var(--bleu));
+	background: linear-gradient(90deg, var(--vert), #ffffff, var(--bleu));
 	transform: scaleX(0); transform-origin: left; pointer-events: none;
 }
 
@@ -46,7 +46,7 @@ header.cache { transform: translateY(-100%); }
 html.motion .frise { border-left-color: var(--bordure) !important; }
 .frise-trait {
 	position: absolute; left: -3px; top: 0; bottom: 0; width: 3px;
-	background: linear-gradient(var(--vert), #ffc93c); transform-origin: top;
+	background: linear-gradient(var(--vert), #ffffff); transform-origin: top;
 }
 
 /* --- Cartes en 3D : un peu de profondeur --- */
@@ -76,7 +76,7 @@ html.motion .frise { border-left-color: var(--bordure) !important; }
 
 /* --- Transition « rideau » entre les pages : l'ancienne page monte, un éclair rouge,
        la nouvelle arrive par le bas (retour arrière : sens inverse) --- */
-::view-transition { background: linear-gradient(160deg, #d7263d, #12284a 70%); }
+::view-transition { background: linear-gradient(160deg, #d90429, #14213d 70%); }
 @keyframes rideau-sortie { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); transform: translateY(-6%) scale(0.98); } }
 @keyframes rideau-entree { from { clip-path: inset(100% 0 0 0); transform: translateY(8%); } to { clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes rideau-sortie-retour { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); transform: translateY(6%) scale(0.98); } }
@@ -87,16 +87,16 @@ html.motion .frise { border-left-color: var(--bordure) !important; }
 	position: fixed; left: 1rem; bottom: 1rem; z-index: 60;
 	display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem; border-radius: 999px; cursor: pointer;
 	background: rgb(5 11 24 / 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-	border: 1px solid rgb(255 201 60 / 0.5); color: #ffc93c;
+	border: 1px solid rgb(255 255 255 / 0.5); color: #ffffff;
 	font: 700 0.72rem/1 ui-monospace, 'Cascadia Code', Consolas, monospace; letter-spacing: 0.15em;
 }
-#bouton-son:hover { border-color: #ffc93c; box-shadow: 0 0 20px rgb(255 201 60 / 0.35); }
+#bouton-son:hover { border-color: #ffffff; box-shadow: 0 0 20px rgb(255 255 255 / 0.35); }
 #bouton-son .barres { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
 #bouton-son .barres i { display: block; width: 3px; height: 3px; background: currentColor; border-radius: 1px; }
 #bouton-son.actif { color: #fff; border-color: #ff3b4e; box-shadow: 0 0 24px rgb(255 59 78 / 0.45); }
 #bouton-son.actif .barres i { background: #ff3b4e; animation: egaliseur 0.9s ease-in-out infinite alternate; }
-#bouton-son.actif .barres i:nth-child(2) { animation-delay: -0.3s; background: #ffc93c; }
-#bouton-son.actif .barres i:nth-child(3) { animation-delay: -0.6s; background: #8cc4ff; }
+#bouton-son.actif .barres i:nth-child(2) { animation-delay: -0.3s; background: #ffffff; }
+#bouton-son.actif .barres i:nth-child(3) { animation-delay: -0.6s; background: #c9d3e6; }
 #bouton-son.actif .barres i:nth-child(4) { animation-delay: -0.15s; }
 @keyframes egaliseur { from { height: 3px; } to { height: 14px; } }
 #bouton-son:not(.actif) .barres i { height: 3px; }
@@ -107,16 +107,16 @@ html.motion .frise { border-left-color: var(--bordure) !important; }
 /* --- Titres « glitch » à leur apparition --- */
 .glitch { animation: glitch 0.7s steps(2, end) 1; }
 @keyframes glitch {
-	0% { text-shadow: 3px 0 #ff3b4e, -3px 0 #4d8dff; transform: translateX(2px); }
-	20% { text-shadow: -4px 0 #ff3b4e, 4px 0 #ffc93c; transform: translateX(-3px) skewX(-6deg); clip-path: inset(10% 0 40% 0); }
-	40% { text-shadow: 2px 0 #4d8dff, -2px 0 #ff3b4e; transform: translateX(1px); clip-path: inset(50% 0 10% 0); }
-	60% { text-shadow: -2px 0 #ffc93c, 2px 0 #4d8dff; transform: translateX(-1px) skewX(4deg); clip-path: none; }
+	0% { text-shadow: 3px 0 #ff3b4e, -3px 0 #8796b5; transform: translateX(2px); }
+	20% { text-shadow: -4px 0 #ff3b4e, 4px 0 #ffffff; transform: translateX(-3px) skewX(-6deg); clip-path: inset(10% 0 40% 0); }
+	40% { text-shadow: 2px 0 #8796b5, -2px 0 #ff3b4e; transform: translateX(1px); clip-path: inset(50% 0 10% 0); }
+	60% { text-shadow: -2px 0 #ffffff, 2px 0 #8796b5; transform: translateX(-1px) skewX(4deg); clip-path: none; }
 	100% { text-shadow: none; transform: none; }
 }
 
 /* --- Curseur en viseur (ordinateur) --- */
-#curseur { border-color: #ffc93c; }
-#curseur::before, #curseur::after { content: ''; position: absolute; background: #ffc93c; }
+#curseur { border-color: #ffffff; }
+#curseur::before, #curseur::after { content: ''; position: absolute; background: #ffffff; }
 #curseur::before { left: 50%; top: -7px; bottom: -7px; width: 1px; margin-left: -0.5px; opacity: 0.7; }
 #curseur::after { top: 50%; left: -7px; right: -7px; height: 1px; margin-top: -0.5px; opacity: 0.7; }
 #curseur.grand { border-color: #ff3b4e; background: rgb(255 59 78 / 0.12); transform: rotate(45deg); }

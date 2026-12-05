@@ -114,15 +114,15 @@ const statuts = {
 	@keyframes appel-boucle { to { transform: translateX(-50%); } }
 	.appel-piste span { font-size: clamp(3rem, 10vw, 8rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; white-space: nowrap; padding-right: 2rem; line-height: 1.1; }
 	.appel-piste span:nth-child(even) { color: transparent; -webkit-text-stroke: 2px #fff; }
-	.appel-piste i { font-style: normal; color: #ffc93c; }
-	.appel p { font-size: 1.2rem; margin: 1.5rem auto 2.5rem; max-width: 36rem; color: #fff6dc; }
+	.appel-piste i { font-style: normal; color: #ffffff; }
+	.appel p { font-size: 1.2rem; margin: 1.5rem auto 2.5rem; max-width: 36rem; color: #f1f3f7; }
 	.appel-bouton {
 		display: inline-grid; place-items: center; width: 10rem; height: 10rem; border-radius: 50%;
-		background: #ffc93c; color: #0b1a2b; font-weight: 800; font-size: 1.1rem; text-decoration: none;
-		box-shadow: 0 0 0 0 rgb(255 201 60 / 0.6); animation: appel-pulse 2.2s infinite;
+		background: #ffffff; color: #0b1a2b; font-weight: 800; font-size: 1.1rem; text-decoration: none;
+		box-shadow: 0 0 0 0 rgb(255 255 255 / 0.6); animation: appel-pulse 2.2s infinite;
 	}
 	.appel-bouton:hover { color: #0b1a2b; background: #fff; }
-	@keyframes appel-pulse { 70% { box-shadow: 0 0 0 1.6rem rgb(255 201 60 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 201 60 / 0); } }
+	@keyframes appel-pulse { 70% { box-shadow: 0 0 0 1.6rem rgb(255 255 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } }
 	/* ---------- Héros 3D plein écran ---------- */
 	.hero-3d {
 		position: relative; isolation: isolate; overflow: hidden;
@@ -140,7 +140,7 @@ const statuts = {
 	.ville {
 		position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; opacity: 0;
 		margin: -2.2rem 0 0 0.6rem; padding: 0.15rem 0.55rem; border-radius: 999px;
-		font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; color: #0b1a2b; background: #ffc93c;
+		font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; color: #0b1a2b; background: #ffffff;
 		box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
 	}
 	.ville.principale { background: #ff3b4e; color: #fff; }
@@ -149,22 +149,22 @@ const statuts = {
 	.ville.bas { margin: 0.7rem 0 0 0.4rem; }
 	.ville.gauche { margin: -1.9rem 0 0 0; translate: calc(-100% - 0.6rem) 0; }
 	.identite { display: flex; align-items: center; gap: 0.8rem; }
-	.mini-portrait { border-radius: 50%; border: 3px solid #ffc93c; width: 3.4rem; height: 3.4rem; object-fit: cover; }
-	.hero-3d .bonjour { color: #ffc93c; font-weight: 600; margin: 0; }
+	.mini-portrait { border-radius: 50%; border: 3px solid #ffffff; width: 3.4rem; height: 3.4rem; object-fit: cover; }
+	.hero-3d .bonjour { color: #ffffff; font-weight: 600; margin: 0; }
 	.hero-3d h1 { color: #fff; font-size: clamp(2.4rem, 6.4vw, 4.6rem); line-height: 1.02; margin: 0.8rem 0 1rem; letter-spacing: -0.02em; }
-	.contour { display: block; color: transparent; -webkit-text-stroke: 2px #ffc93c; }
+	.contour { display: block; color: transparent; -webkit-text-stroke: 2px #ffffff; }
 	.roles { font-size: clamp(1.05rem, 2.2vw, 1.35rem); margin: 0 0 1rem; min-height: 1.7em; }
 	.roles-fixe { color: #b9c7d6; margin-right: 0.35em; }
-	.role-tournant { display: inline-block; color: #ffc93c; font-weight: 700; }
+	.role-tournant { display: inline-block; color: #ffffff; font-weight: 700; }
 	.hero-3d .intro { color: #c9d6e3; font-size: 1.05rem; max-width: 34rem; }
-	.hero-3d .btn.plein { background: #ffc93c; border-color: #ffc93c; color: #0b1a2b; }
+	.hero-3d .btn.plein { background: #ffffff; border-color: #ffffff; color: #0b1a2b; }
 	.hero-3d .btn.plein:hover { background: #fff; border-color: #fff; color: #0b1a2b; }
 	.btn.clair { color: #fff; border-color: rgb(255 255 255 / 0.5); }
 	.btn.clair:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
 	.legende { margin-top: 2rem; font-size: 0.85rem; color: #93a6b9; display: flex; align-items: center; gap: 0.5rem; }
-	.point-or { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #ffc93c; box-shadow: 0 0 0 4px rgb(255 201 60 / 0.25); }
+	.point-or { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #ffffff; box-shadow: 0 0 0 4px rgb(255 255 255 / 0.25); }
 	.defiler { position: absolute; left: 50%; bottom: 1.4rem; width: 1.5rem; height: 2.4rem; margin-left: -0.75rem; border: 2px solid rgb(255 255 255 / 0.5); border-radius: 1rem; }
-	.defiler span { position: absolute; left: 50%; top: 0.4rem; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #ffc93c; animation: molette 1.6s ease-in-out infinite; }
+	.defiler span { position: absolute; left: 50%; top: 0.4rem; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #ffffff; animation: molette 1.6s ease-in-out infinite; }
 	@keyframes molette { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0.9rem); opacity: 0; } }
 	@media (max-width: 48rem) {
 		.hero-3d { grid-template-columns: 1fr; padding-top: 1.5rem; gap: 0; text-align: left; }
@@ -176,20 +176,20 @@ const statuts = {
 	.photo { position: relative; display: block; border-radius: 50%; object-fit: cover; border: 6px solid #fff; }
 	.photo-cadre { position: relative; padding: 10px; }
 	/* Anneau dégradé qui tourne autour du portrait */
-	.anneau { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--vert), #ffc93c, var(--bleu), var(--vert)); animation: tourne 6s linear infinite; }
+	.anneau { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--vert), #ffffff, var(--bleu), var(--vert)); animation: tourne 6s linear infinite; }
 	@keyframes tourne { to { transform: rotate(1turn); } }
 	/* Formes floues qui dérivent derrière le héros */
 	.fond-anime { position: absolute; inset: -4rem -20vw; z-index: -1; overflow: hidden; pointer-events: none; }
 	.fond-anime span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.35; }
-	.fond-anime span:nth-child(1) { width: 26rem; height: 26rem; background: #ffc93c; top: -6rem; left: 10%; animation: derive 14s ease-in-out infinite alternate; }
+	.fond-anime span:nth-child(1) { width: 26rem; height: 26rem; background: #ffffff; top: -6rem; left: 10%; animation: derive 14s ease-in-out infinite alternate; }
 	.fond-anime span:nth-child(2) { width: 22rem; height: 22rem; background: #b9d3ee; top: 4rem; right: 8%; animation: derive 18s ease-in-out infinite alternate-reverse; }
-	.fond-anime span:nth-child(3) { width: 16rem; height: 16rem; background: #fff6dc; bottom: -6rem; left: 45%; animation: derive 11s ease-in-out infinite alternate; }
+	.fond-anime span:nth-child(3) { width: 16rem; height: 16rem; background: #f1f3f7; bottom: -6rem; left: 45%; animation: derive 11s ease-in-out infinite alternate; }
 	@keyframes derive { to { transform: translate(6rem, 3rem) scale(1.25); } }
 	/* Bandeau de mots-clés qui défile */
 	.bandeau { overflow: hidden; margin: 0 calc(50% - 50vw) 3rem; background: var(--bleu); color: #fff; padding: 0.9rem 0; transform: rotate(-1.2deg); }
 	.bandeau-piste { display: flex; width: max-content; }
 	.bandeau span { font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; padding-right: 1.4rem; }
-	.bandeau i { font-style: normal; color: #ffc93c; padding-left: 1.4rem; }
+	.bandeau i { font-style: normal; color: #ffffff; padding-left: 1.4rem; }
 	.bonjour { color: var(--vert); font-weight: 600; margin: 0; }
 	h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); margin: 0.2rem 0 0.4rem; }
 	.titre { font-weight: 600; color: var(--vert); margin: 0 0 1rem; letter-spacing: 0.01em; }

@@ -16,7 +16,10 @@ import {
 	AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Clock, Color, CubicBezierCurve3, DoubleSide,
 	Group, Line, LineBasicMaterial, LineSegments, MathUtils, Mesh, MeshBasicMaterial, PerspectiveCamera, Points,
 	RingGeometry, Scene, ShaderMaterial, SphereGeometry, TorusGeometry, Vector2, Vector3, WebGLRenderer, WireframeGeometry,
+	AmbientLight, DirectionalLight, PointLight, PMREMGenerator,
 } from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { creerLogo3D } from './logo3d';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
@@ -37,12 +40,15 @@ export interface Parametres {
 	tunnel: number; // 0 → 1
 	vitesse: number; // vitesse lumière (étoiles étirées)
 	aberration: number;
+	logo: number; // opacité du logo 3D
+	assemblage: number; // 0 = pièces éclatées, 1 = logo assemblé
+	logoX: number;
 }
 
 const ROUGE = new Color('#ff3b4e');
-const JAUNE = new Color('#ffc93c');
-const BLEU = new Color('#4d8dff');
-const BLEU_CLAIR = new Color('#8cc4ff');
+const JAUNE = new Color('#ffffff');
+const BLEU = new Color('#8796b5');
+const BLEU_CLAIR = new Color('#c9d3e6');
 
 function versXYZ(lat: number, lon: number, r = 1) {
 	const phi = ((90 - lat) * Math.PI) / 180;
@@ -109,7 +115,10 @@ export function creerExperience(canvas: HTMLCanvasElement, villes: Ville[], etiq
 	const mobile = window.matchMedia('(max-width: 48rem)').matches;
 	const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 	renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.25 : 1.75));
-	renderer.setClearColor('#050b18', 1);
+	// Couleur de fond : bleu nuit du logo (#0b1426). Three.js convertit déjà la couleur d'effacement
+	// en sRGB, puis le post-traitement la reconvertit : on lui donne donc la valeur « pré-décodée »
+	// pour obtenir exactement #0b1426 à l'écran (sinon : voile gris-bleu).
+	renderer.setClearColor(new Color().setRGB(0.00096, 0.00111, 0.00172), 1);
 
 	const scene = new Scene();
 	const camera = new PerspectiveCamera(45, 1, 0.1, 200);
@@ -118,7 +127,19 @@ export function creerExperience(canvas: HTMLCanvasElement, villes: Ville[], etiq
 	const P: Parametres = {
 		globeX: 1.25, globeY: 0, globeEchelle: 0.8, globeOpacite: 0, verrou: 0, cibleLat: 12.37, cibleLon: -1.53,
 		cameraZ: 4.2, particules: 0, forme: 0, tunnel: 0, vitesse: 1, aberration: 1,
+		logo: 1, assemblage: 0, logoX: 1.25,
 	};
+
+	// ================= LOGO 3D + ÉCLAIRAGE DE STUDIO =================
+	// reflets réalistes sur le métal (environnement « studio » généré, aucun fichier à télécharger)
+	const pmrem = new PMREMGenerator(renderer);
+	scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+	scene.environmentIntensity = 0.55;
+	const cle = new DirectionalLight('#ffffff', 1.1); cle.position.set(-3, 4, 5); scene.add(cle);
+	const contre = new PointLight('#ff2a3d', 9, 12); contre.position.set(3, -1, 2); scene.add(contre);
+	scene.add(new AmbientLight('#8796b5', 0.35));
+	const logo = creerLogo3D();
+	scene.add(logo.groupe);
 
 	// ================= ÉTOILES + VITESSE LUMIÈRE =================
 	const nbE = mobile ? 900 : 2200;
@@ -275,7 +296,7 @@ export function creerExperience(canvas: HTMLCanvasElement, villes: Ville[], etiq
 	// ================= POST-EFFETS « CINÉMA » =================
 	const composer = new EffectComposer(renderer);
 	composer.addPass(new RenderPass(scene, camera));
-	const bloom = new UnrealBloomPass(new Vector2(256, 256), mobile ? 0.55 : 0.72, 0.45, 0.32);
+	const bloom = new UnrealBloomPass(new Vector2(256, 256), mobile ? 0.5 : 0.6, 0.4, 0.92);
 	composer.addPass(bloom);
 	const cinema = new ShaderPass({
 		uniforms: { tDiffuse: { value: null }, temps: { value: 0 }, aberration: { value: 1 } },
@@ -296,6 +317,8 @@ export function creerExperience(canvas: HTMLCanvasElement, villes: Ville[], etiq
 	// sinon le grain est amplifié dans les zones sombres (voile gris)
 	composer.addPass(new OutputPass());
 	composer.addPass(cinema);
+	// outil de diagnostic : accessible seulement avec ?debug dans l'adresse
+	if (location.search.includes('debug')) Object.assign(window, { __xp: { composer, cinema, bloom, renderer, scene } });
 
 	// ================= INTERACTION =================
 	const souris = { x: 0, y: 0 };
@@ -367,6 +390,16 @@ export function creerExperience(canvas: HTMLCanvasElement, villes: Ville[], etiq
 			a.comete.visible = p >= 1 && op > 0.1;
 			if (p >= 1) a.comete.position.copy(a.courbe.getPoint(((t - a.delai) % 2.6) / 2.6));
 		});
+
+		// logo 3D : assemblage, flottement, suit la souris, reflet qui glisse sur le métal
+		logo.assembler(P.assemblage);
+		logo.opacite(P.logo);
+		const petit = innerWidth < 768;
+		logo.groupe.position.set(petit ? 0 : P.logoX, (petit ? 0.6 : 0) + Math.sin(t * 0.8) * 0.04, 0);
+		logo.groupe.scale.setScalar(petit ? 0.66 : 0.82);
+		logo.groupe.rotation.y += ((Math.sin(t * 0.35) * 0.28 + souris.x * 0.7) - logo.groupe.rotation.y) * 0.05;
+		logo.groupe.rotation.x += ((souris.y * 0.45) - logo.groupe.rotation.x) * 0.05;
+		contre.position.x = Math.sin(t * 0.6) * 3;
 
 		// particules
 		matP.uniforms.temps.value = t; matP.uniforms.forme.value = P.forme; matP.uniforms.opacite.value = P.particules;

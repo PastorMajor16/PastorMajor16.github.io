@@ -1,19 +1,20 @@
 /* Styles communs à tout le site. */
 
 :root {
-	/* Palette « NGI » : rouge, jaune, bleu (les noms --vert / --vert-clair sont historiques :
-	   ils désignent la couleur d’accent principale du site, aujourd’hui le rouge) */
-	--vert: #d7263d;        /* rouge NGI : boutons, liens, accents */
-	--vert-clair: #fff6dc;  /* fond clair jaune pâle */
-	--bleu: #12284a;        /* bleu nuit : titres, fonds sombres */
-	--jaune: #ffc93c;       /* lumière, points forts */
-	--bleu-vif: #2f6fed;    /* 3D, dégradés */
+	/* Palette du LOGO C·A·K : bleu nuit, blanc, rouge en accent.
+	   (les noms --vert / --vert-clair sont historiques : --vert = couleur d’accent = rouge) */
+	--vert: #d90429;        /* rouge du logo : accents, boutons, liens */
+	--vert-clair: #f1f3f7;  /* gris très clair pour les fonds de cartes */
+	--bleu: #14213d;        /* bleu nuit du logo : titres, fonds sombres */
+	--bleu-nuit: #0b1426;   /* fond le plus sombre */
+	--gris-bleu: #8796b5;   /* détails, textes secondaires sur fond sombre */
+	--titre: 'Barlow Condensed', 'Bahnschrift', 'Arial Narrow', sans-serif;
 	--texte: #1d2430;
 	--texte-doux: #5b6573;
 	--fond: #ffffff;
 	--bordure: #e3e7ec;
 	--largeur: 64rem;
-	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	font-family: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	color: var(--texte);
 	background: var(--fond);
 	line-height: 1.6;
@@ -36,7 +37,8 @@ main {
 	padding: 2.5rem 1.25rem;
 }
 
-h1, h2, h3 { color: var(--bleu); line-height: 1.25; }
+h1, h2, h3 { color: var(--bleu); line-height: 1.1; font-family: var(--titre); font-weight: 700; letter-spacing: 0.01em; }
+h1, h2 { text-transform: uppercase; }
 
 a { color: var(--vert); }
 a:hover { color: var(--bleu); }

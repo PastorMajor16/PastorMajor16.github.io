@@ -4,6 +4,13 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { routes, useTranslations, type Lang, type PageKey } from '../i18n/ui';
+// Polices hébergées avec le site (pas de service externe) : titres condensés comme les lettres du logo
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
 import '../styles/global.css';
 import '../styles/motion.css';
 import { ClientRouter } from 'astro:transitions';
@@ -62,7 +69,7 @@ const rideau = {
 		<meta property="og:url" content={absolu(Astro.url.pathname)} />
 		<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="theme-color" content="#12284a" />
+		<meta name="theme-color" content="#14213d" />
 		<!-- Transitions animées entre les pages, sans rechargement complet -->
 		<ClientRouter />
 		<!-- Avant tout affichage : active le mode animé (sauf « mouvement réduit ») et l'intro à la 1re visite -->

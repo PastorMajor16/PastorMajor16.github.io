@@ -1,0 +1,268 @@
+---
+// PAGE D'ACCUEIL « Nuit-Mosaïque » : intro 3D, héros, mots géants, salle des trophées,
+// sept métiers animés, chiffres, globe des trajets, mosaïque, galerie 3D, signature.
+// Textes : src/data/accueil.ts · Animations : src/scripts/nuit/
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { accueilNuit } from '../../data/accueil';
+import { contact } from '../../data/profil';
+import { routes, useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = accueilNuit[lang];
+const t = useTranslations(lang);
+const autre: Lang = lang === 'fr' ? 'en' : 'fr';
+const r = (k: keyof typeof routes) => routes[k][lang];
+const couleur = (n: string) => `var(--${n})`;
+
+// Photos optimisées (WebP) depuis src/assets/
+const fichiers = import.meta.glob<{ default: ImageMetadata }>('../../assets/**/*.{png,jpg,jpeg}', { eager: true });
+const source = (nom: string) => Object.entries(fichiers).find(([chemin]) => chemin.endsWith(`/${nom}`))?.[1].default;
+const img = async (nom: string, largeur = 900) => {
+	const s = source(nom);
+	return s ? (await getImage({ src: s, width: Math.min(largeur, s.width), format: 'webp' })).src : '';
+};
+
+const trophees = await Promise.all(c.trophees.liste.map(async ([f]) => img(`trophees/${f}.png`, 460)));
+const g = c.galerie.etiquettes;
+const photosGalerie = [
+	['conferences/prise-de-parole-2ie-2024.jpg', g.conference, 'rouge'], ['formations/formation-salle-01.jpg', g.formation, 'bleu'], ['ngi/ngi-bus.jpg', g.ngi, 'jaune'],
+	['conferences/2023-05-20-formation-rhetorique-ouahigouya.jpg', g.ouahigouya, 'rouge'], ['formations/groupe-bneuf-auf.jpg', g.formation, 'bleu'], ['ngi/ngi-moteur.jpg', g.ngi, 'jaune'],
+	['conferences/2026-09-27-webinaire-eab-cpge.jpg', g.webinaire, 'rouge'], ['formations/formation-salle-03.jpg', g.formation, 'bleu'], ['ngi/ngi-pick-up.jpg', g.ngi, 'jaune'],
+	['conferences/2026-10-31-masterclass-empreintia.jpg', g.empreintia, 'rouge'], ['formations/formation-salle-04.jpg', g.formation, 'bleu'], ['ngi/ngi-suv.jpg', g.ngi, 'jaune'],
+];
+const galerie = await Promise.all(photosGalerie.map(async ([f, et, coul]) => ({ petite: await img(f, 520), grande: await img(f, 1600), et, coul })));
+const nG = galerie.length, pasG = 360 / nG, rayonG = Math.round((nG * 300) / (2 * Math.PI));
+const tu = c.activites.tuiles;
+const bento = {
+	debat: await img('trophees/00-tous-les-trophees.png', 1200), ngi: await img('ngi/ngi-tracteur-routier.jpg', 700),
+	conference: await img('conferences/prise-de-parole-2ie-2024.jpg', 700), formation: await img('formations/groupe-bneuf-auf.jpg', 1000),
+	empreintia: await img('conferences/2026-10-31-masterclass-empreintia.jpg', 1000),
+};
+const affiches = await Promise.all(c.conferences.affiches.map(async ([f, lieu, titre]) => ({ petite: await img(`conferences/${f}`, 520), grande: await img(`conferences/${f}`, 1400), lieu, titre })));
+// Réseaux sociaux (icônes simplifiées, dessinées en SVG)
+const reseaux = [
+	{ nom: 'Facebook', url: contact.facebook, c: '#1877f2', icone: 'M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z' },
+	{ nom: 'LinkedIn', url: contact.linkedin, c: '#0a66c2', icone: 'M4 9h4v12H4zM6 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 6 3zm4.5 6h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21h-4z' },
+	{ nom: 'TikTok · K-Study', url: contact.tiktok, c: '#ff0050', icone: 'M16.5 3c.4 2.2 1.8 3.6 4 3.8v3.4a7.3 7.3 0 0 1-4-1.2v6.3a6 6 0 1 1-6-6h.5v3.4a2.6 2.6 0 1 0 2 2.6V3z' },
+	{ nom: 'NGI', url: contact.siteNgi, c: '#ffb703', icone: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3a15 15 0 0 0-1.3-5.4A8 8 0 0 1 18.9 11zM12 4c.9 1.2 1.8 3.4 2 7h-4c.2-3.6 1.1-5.8 2-7zM9.4 5.6A15 15 0 0 0 8.1 11h-3a8 8 0 0 1 4.3-5.4zM5.1 13h3a15 15 0 0 0 1.3 5.4A8 8 0 0 1 5.1 13zM12 20c-.9-1.2-1.8-3.4-2-7h4c-.2 3.6-1.1 5.8-2 7zm2.6-1.6a15 15 0 0 0 1.3-5.4h3a8 8 0 0 1-4.3 5.4z' },
+];
+const iconeWa = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3z';
+const whatsapp = contact.whatsapp.map((w) => ({ ...w, pays: lang === 'en' && w.pays === 'Chine' ? 'China' : w.pays }));
+reseaux.push(...whatsapp.map((w) => ({ nom: `WhatsApp · ${w.pays}`, url: w.lien, c: '#25d366', icone: iconeWa })));
+const projet = (id: string) => `${r('projects')}${id}/`;
+// accroche : les [mots] deviennent des surlignages
+let nMk = 0;
+const accroche = c.accroche.replace(/\[([^\]]+)\]/g, (_, m) => `<span class="mk${nMk++ ? ' b' : ''}">${m}</span>`);
+// Données utiles aux scripts (trophées, textes du globe)
+const donnees = { lang, trophees: c.trophees.liste.map(([, nom, detail]) => [nom, detail]), trajets: c.trajets, intro: !0 };
+---
+
+<!-- INTRO : le logo C·A·K en 3D, en fragments qui se reconstituent -->
+<div id="intro" aria-hidden="true">
+	<canvas id="i-canvas"></canvas>
+	<div class="i-nom">
+		<svg class="i-cadre" preserveAspectRatio="none"><defs><linearGradient id="i-degrade" x1="0" x2="1"><stop offset="0" stop-color="#e10a33" /><stop offset=".5" stop-color="#ffb703" /><stop offset="1" stop-color="#2156f3" /></linearGradient></defs><rect x="1.5" y="1.5" rx="36" pathLength="1" /></svg>
+		<span class="i-prenom">{c.intro.prenom}</span>
+		<span class="i-famille">{c.intro.famille}</span>
+		<span class="i-barre"><i></i><i></i><i></i></span>
+	</div>
+	<div class="i-compte">000</div>
+</div>
+<div class="volets" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="nav" aria-label="Menu">
+	<a class="marque" href={r('home')}><img src="/marque/logo-cak.svg" alt="" width="44" height="44" /><span>{t('site.name')}</span></a>
+	<div class="droite">
+		<div class="liens">
+			<a href={r('about')}>{t('nav.about')}</a>
+			<a href={r('projects')}>{t('nav.projects')}</a>
+			<a href={r('phd')}>{t('nav.phd')}</a>
+			<a class="cta" href={r('contact')}>{t('nav.contact')}</a>
+		</div>
+		<a class="langue" href={routes.home[autre]} hreflang={autre} lang={autre}>{autre.toUpperCase()}</a>
+	</div>
+</nav>
+
+<main id="haut">
+	<!-- HÉROS -->
+	<section class="conteneur heros">
+		<div>
+			<span class="pastille" id="h-pastille"><i></i>{c.pastille}</span>
+			<h1><span class="ligne" id="h-l1">{c.h1[0]}</span><span class="ligne r" id="h-l2">{c.h1[1]}</span></h1>
+			<p class="accroche" id="h-accroche" set:html={accroche} />
+			<p class="sous" id="h-sous">{c.sous}</p>
+			<div id="h-btns"><a class="btn p" href={r('projects')}>{c.boutonProjets}</a><a class="btn s" href={r('contact')}>{c.boutonContact}</a></div>
+		</div>
+		<div class="scene" id="scene" aria-hidden="true">
+			<div class="monde" id="monde">
+				<div class="anneau a2"><div class="tourne" data-anneau={c.anneauExterieur} data-r="265"></div></div>
+				<img class="logo3d" src="/marque/logo-cak.svg" alt="" width="270" height="270" />
+				<div class="anneau a1"><div class="tourne" data-anneau={c.anneauInterieur} data-r="232"></div></div>
+			</div>
+			{c.etiquettes.map((e, i) => (
+				<span class={`etiquette ${['e1', 'e2', 'e5', 'e6', 'e3', 'e4'][i]}`}><b style={`background:${['var(--rouge)', 'var(--bleu)', 'var(--jaune)', '#fff', 'var(--jaune)', 'var(--rouge)'][i]}`}></b>{e}</span>
+			))}
+		</div>
+	</section>
+
+	<div class="bande" aria-hidden="true"><div class="rubans"><i></i><i></i><i></i></div><div class="piste">{c.bande1.map((m) => <span>{m}</span>)}</div></div>
+
+	<!-- MOTS GÉANTS -->
+	<section class="mots" id="mots">
+		<div class="mots-colle">
+			<div class="panneau" id="panneau">
+				<div class="fond f0"></div><div class="fond f1"></div><div class="fond f2"></div>
+				{c.mots.map((m, i) => <div class={`mot m${i}`}><small>{m.petit}</small><b>{m.mot}</b><p>{m.texte}</p></div>)}
+			</div>
+		</div>
+	</section>
+
+	<!-- SALLE DES TROPHÉES -->
+	<section class="trophees" id="trophees">
+		<div class="tr-colle">
+			<div class="tr-titre"><p class="surtitre">{c.trophees.surtitre}</p><h2>{c.trophees.titre}</h2></div>
+			<div class="tr-scene" id="tr-scene">
+				<div class="plateau"></div><div class="plateau-or"></div>
+				{trophees.map((src, i) => <div class="tr-item"><div class="tr-face"><img src={src} alt={`${c.trophees.liste[i][1]} · ${c.trophees.liste[i][2]}`} loading="lazy" /></div></div>)}
+			</div>
+			<div class="tr-leg" aria-live="polite"><b id="tr-nom">&nbsp;</b><span id="tr-detail">&nbsp;</span></div>
+		</div>
+	</section>
+
+	<!-- SEPT MÉTIERS -->
+	<section class="bloc conteneur" id="services">
+		<div class="titre-bloc"><div><p class="surtitre" data-entree="decode">{c.metiers.surtitre}</p><h2 data-entree="tombe">{c.metiers.titre[0]}<br />{c.metiers.titre[1]}</h2></div><p data-entree="rideau">{c.metiers.aide}</p></div>
+		<div class="services">
+			{c.metiers.liste.map((m, i) => (
+				<div class:list={['service', { ouvert: i === 0 }]} data-entree="avion" data-cote={i % 2 ? 'd' : 'g'}>
+					<button aria-expanded={i === 0 ? 'true' : 'false'}><span class="n">{String(i + 1).padStart(2, '0')}</span>{m.titre}<span class="fl">+</span></button>
+					<div class="detail"><div><div class="inner"><span></span>
+						<div class="txt"><p>{m.texte}</p><ul class="puces">{m.puces.map((p) => <li>{p}</li>)}</ul></div>
+						<canvas class="anim" data-anim={m.anim} role="img" aria-label={m.aria}></canvas>
+					</div></div></div>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- CHIFFRES -->
+	<section class="bloc conteneur" id="chiffres" style="padding-top:20px">
+		<div class="titre-bloc"><div><p class="surtitre" data-entree="decode">{c.chiffres.surtitre}</p><h2 data-entree="explose">{c.chiffres.titre}</h2></div></div>
+		<div class="chiffres">
+			{c.chiffres.liste.map((ch, i) => (
+				<div class:list={['chiffre', { jaune: ch.couleur === 'jaune' }]} style={`--c:${couleur(ch.couleur)}`} data-entree="tombe" data-delai={String(i * 0.15)}>
+					<strong data-compte={String(ch.valeur)} data-suffixe={ch.plus ? '+' : ''}>{ch.valeur.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')}{ch.plus ? '+' : ''}</strong><span>{ch.texte}</span>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- CONFÉRENCES : les affiches s'ouvrent en éventail -->
+	<section class="bloc conteneur affiches" id="conferences">
+		<div class="titre-bloc"><div><p class="surtitre" data-entree="decode">{c.conferences.surtitre}</p><h2 data-entree="flip">{c.conferences.titre[0]}<br />{c.conferences.titre[1]}</h2></div><p data-entree="rideau">{c.conferences.texte}</p></div>
+		<div class="eventail" id="eventail">
+			{affiches.map((a) => (
+				<figure class="affiche" data-grande={a.grande}><img src={a.petite} alt={`${a.titre} · ${a.lieu}`} loading="lazy" /><figcaption><small>{a.lieu}</small>{a.titre}</figcaption></figure>
+			))}
+		</div>
+		<p class="jury" data-entree="rideau"><b>⚖</b>{c.conferences.jury}</p>
+		<p class="aide-affiches">{c.conferences.aide}</p>
+	</section>
+
+	<!-- MES TRAJETS : le globe -->
+	<section class="trajets" id="trajets">
+		<div class="tj-colle">
+			<div class="tj-panneau" id="tj-panneau">
+				<canvas id="tj-canvas" aria-hidden="true"></canvas>
+				<div class="tj-etiquettes" id="tj-etiquettes" aria-hidden="true"></div>
+				<div class="tj-carte">
+					<p class="surtitre" style="margin:0">{c.trajets.surtitre}</p>
+					<h2>{c.trajets.titre[0]}<br />{c.trajets.titre[1]}</h2>
+					<div class="tj-compteurs">
+						<div style="--c:var(--rouge)"><b id="tj-villes">0</b><span>{c.trajets.villes}</span></div>
+						<div style="--c:var(--bleu)"><b id="tj-pays">0</b><span>{c.trajets.pays}</span></div>
+					</div>
+					<ul class="tj-liste" id="tj-liste"></ul>
+				</div>
+				<div class="tj-etape" aria-live="polite"><small id="tj-num">{c.trajets.depart[0]}</small><b id="tj-titre">{c.trajets.depart[1]}</b><p id="tj-desc">{c.trajets.depart[2]}</p></div>
+			</div>
+		</div>
+	</section>
+
+	<div class="bande" aria-hidden="true"><div class="rubans"><i></i><i></i><i></i></div><div class="piste">{c.bande2.map((m) => <span>{m}</span>)}</div></div>
+
+	<!-- SUR LE TERRAIN -->
+	<section class="bloc conteneur" id="activites" style="padding-top:40px">
+		<div class="titre-bloc"><div><p class="surtitre" data-entree="decode">{c.activites.surtitre}</p><h2 data-entree="flip">{c.activites.titre[0]}<br />{c.activites.titre[1]}</h2></div><p data-entree="rideau">{c.activites.aide}</p></div>
+		<div class="bento">
+			<a class="tuile large haute" href={r('about')} data-entree="tampon"><img src={bento.debat} alt={c.activites.altTrophees} loading="lazy" /><div class="voile"></div><div class="leg" style="--c:var(--rouge)"><small>{tu.debat[0]}</small><b>{tu.debat[1]}</b></div></a>
+			<a class="tuile" href={r('projects')} data-entree="fusee" data-delai=".1"><img src={bento.ngi} alt="" loading="lazy" /><div class="voile"></div><div class="leg jaune" style="--c:var(--jaune)"><small>{tu.ngi[0]}</small><b>{tu.ngi[1]}</b></div></a>
+			<a class="tuile texte" href={r('contact')} style="--c:var(--bleu)" data-entree="tombe" data-delai=".25"><b>{tu.kstudy[0]}</b><p>{tu.kstudy[1]}</p></a>
+			<a class="tuile texte jaune" href={projet('une-concession-un-arbre')} style="--c:var(--jaune)" data-entree="avion" data-cote="d" data-delai=".2"><b>{tu.unca[0]}</b><p>{tu.unca[1]}</p></a>
+			<a class="tuile" href={r('about')} data-entree="fusee" data-delai=".35"><img src={bento.conference} alt="" loading="lazy" /><div class="voile"></div><div class="leg" style="--c:var(--bleu)"><small>{tu.conference[0]}</small><b>{tu.conference[1]}</b></div></a>
+			<a class="tuile large" href={r('about')} data-entree="avion" data-cote="g"><img src={bento.formation} alt="" loading="lazy" /><div class="voile"></div><div class="leg" style="--c:var(--rouge)"><small>{tu.formation[0]}</small><b>{tu.formation[1]}</b></div></a>
+			<a class="tuile large" href={r('about')} data-entree="avion" data-cote="d" data-delai=".15"><img src={bento.empreintia} alt="" loading="lazy" /><div class="voile"></div><div class="leg" style="--c:var(--navy)"><small>{tu.empreintia[0]}</small><b>{tu.empreintia[1]}</b></div></a>
+		</div>
+	</section>
+
+	<!-- GALERIE 3D -->
+	<section class="bloc" id="galerie" style="padding-top:40px">
+		<div class="conteneur titre-bloc"><div><p class="surtitre" data-entree="decode">{c.galerie.surtitre}</p><h2 data-entree="explose">{c.galerie.titre}</h2></div><p data-entree="rideau">{c.galerie.aide}</p></div>
+		<div class="g-scene" id="g-scene" data-rayon={rayonG} data-pas={pasG}>
+			<div class="g-cyl" id="g-cyl">
+				{galerie.map((p, i) => (
+					<div class="g-slot" style={`transform:rotateY(${i * pasG}deg) translateZ(${rayonG}px)`}>
+						<div class="g-carte" style={`--c:${couleur(p.coul)}`} data-grande={p.grande}><img src={p.petite} alt={p.et} loading="lazy" /><small style={p.coul === 'jaune' ? 'color:#14213d' : undefined}>{p.et}</small></div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- SIGNATURE -->
+	<section class="signature" id="contact">
+		<p class="surtitre" data-entree="decode">{c.signature.surtitre}</p>
+		<h2 data-entree="explose">{c.signature.titre}</h2>
+		<div class="trait" data-entree="rideau"></div>
+		<em data-entree="flip">{c.signature.sous}</em>
+		<div class="pills">
+			{c.signature.pastilles.map((p, i) => {
+				const coul = ['rouge', 'jaune', 'bleu', 'navy', 'rouge'][i];
+				return <span style={`--c:${couleur(coul)}${coul === 'jaune' ? ';color:#14213d' : ''}`} data-entree="tombe" data-delai={String(i * 0.1)}>{p}</span>;
+			})}
+		</div>
+		<a class="btn p" href={r('contact')} data-entree="fusee">{c.signature.bouton}</a>
+		<ul class="reseaux" data-entree="fusee" data-delai=".2">
+			{reseaux.map((s) => (
+				<li><a href={s.url} target="_blank" rel="noopener" style={`--c:${s.c}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icone} /></svg>{s.nom}</a></li>
+			))}
+		</ul>
+	</section>
+</main>
+
+<footer class="pied">
+	<ul class="reseaux">
+		{reseaux.map((s) => (
+			<li><a href={s.url} target="_blank" rel="noopener" style={`--c:${s.c}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icone} /></svg>{s.nom}</a></li>
+		))}
+	</ul>
+	<p>© {new Date().getFullYear()} Cheick Abdoul-Kabir OUEDRAOGO · {t('footer.made')}</p>
+</footer>
+
+<!-- Bouton WhatsApp flottant : s'ouvre sur les deux numéros -->
+<details class="wa">
+	<summary aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconeWa} /></svg></summary>
+	<div class="wa-menu">
+		<p>WhatsApp</p>
+		{whatsapp.map((w) => <a href={w.lien} target="_blank" rel="noopener"><b>{w.pays}</b><span>{w.numero}</span></a>)}
+	</div>
+</details>
+
+<script type="application/json" id="accueil-donnees" set:html={JSON.stringify(donnees)} />
+
+<script>
+	import { lancerAccueil } from '../../scripts/nuit/accueil.js';
+	lancerAccueil();
+</script>

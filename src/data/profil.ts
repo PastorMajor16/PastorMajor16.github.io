@@ -11,6 +11,14 @@ export const contact = {
 	email: 'c.a.kabirouedraogo@gmail.com',
 	linkedin: 'https://www.linkedin.com/in/cheick-abdoul-kabir-ouedraogo-5b628a263',
 	github: 'https://github.com/PastorMajor16',
+	facebook: 'https://www.facebook.com/cheick.ouedraogo.925',
+	tiktok: 'https://www.tiktok.com/@kstudy_ngi', // compte K-Study / NGI
+	siteNgi: 'https://nebora-ngi.com',
+	// WhatsApp : publiés à la demande de Kabir (2026-12-05), les deux numéros professionnels
+	whatsapp: [
+		{ pays: 'Burkina Faso', numero: '+226 66 16 60 39', lien: 'https://wa.me/22666166039' },
+		{ pays: 'Chine', numero: '+86 131 5552 7541', lien: 'https://wa.me/8613155527541' },
+	],
 	photo: 'portrait-kabir.png', // fichier dans src/assets/ (optimisé par Astro)
 	// Pour l'instant, un seul CV (anglais, version doctorat) pour les deux langues.
 	cv: { fr: '/cv-kabir-ouedraogo-en.pdf', en: '/cv-kabir-ouedraogo-en.pdf' },

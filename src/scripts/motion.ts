@@ -314,13 +314,13 @@ function page() {
 // la scène 3D passe à l'état correspondant (transition de 1,8 s, façon plan de cinéma).
 type Etat = Partial<import('./experience').Parametres>;
 const ETATS: Record<string, Etat> = {
-	globe:   { globeX: 1.25, globeY: 0, globeEchelle: 0.8, globeOpacite: 1, verrou: 0, cameraZ: 4.2, particules: 0, forme: 0, tunnel: 0, aberration: 1 },
-	plongee: { globeX: 0, globeY: 0, globeEchelle: 1.6, globeOpacite: 1, verrou: 1, cibleLat: 12.37, cibleLon: -1.53, cameraZ: 3.4, particules: 0, forme: 0, tunnel: 0, aberration: 1.5 },
-	tunnel:  { globeX: 0, globeEchelle: 0.4, globeOpacite: 0, verrou: 1, cameraZ: 4.2, particules: 0, tunnel: 1, aberration: 2.2 },
-	lettre:  { globeOpacite: 0, tunnel: 0, particules: 1, forme: 1, cameraZ: 4.6, aberration: 1 },
-	chine:   { globeX: -1.2, globeY: 0, globeEchelle: 0.95, globeOpacite: 1, verrou: 1, cibleLat: 30.5, cibleLon: 112, cameraZ: 4.2, particules: 0.35, forme: 2, tunnel: 0, aberration: 1.2 },
-	noeud:   { globeOpacite: 0, particules: 1, forme: 3, cameraZ: 4.4, tunnel: 0, aberration: 1 },
-	galaxie: { globeX: 0, globeY: 0.2, globeEchelle: 0.7, globeOpacite: 0.8, verrou: 0, particules: 1, forme: 4, cameraZ: 5.2, tunnel: 0, aberration: 1.4 },
+	globe:   { logo: 1, logoX: 1.25, globeOpacite: 0, globeX: 1.25, globeEchelle: 0.8, verrou: 0, cameraZ: 4.2, particules: 0, forme: 0, tunnel: 0, aberration: 1 },
+	plongee: { logo: 0, globeX: 0, globeY: 0, globeEchelle: 1.6, globeOpacite: 1, verrou: 1, cibleLat: 12.37, cibleLon: -1.53, cameraZ: 3.4, particules: 0, forme: 0, tunnel: 0, aberration: 1.5 },
+	tunnel:  { logo: 0, globeX: 0, globeEchelle: 0.4, globeOpacite: 0, verrou: 1, cameraZ: 4.2, particules: 0, tunnel: 1, aberration: 2.2 },
+	lettre:  { logo: 0, globeOpacite: 0, tunnel: 0, particules: 1, forme: 1, cameraZ: 4.6, aberration: 1 },
+	chine:   { logo: 0, globeX: -1.2, globeY: 0, globeEchelle: 0.95, globeOpacite: 1, verrou: 1, cibleLat: 30.5, cibleLon: 112, cameraZ: 4.2, particules: 0.35, forme: 2, tunnel: 0, aberration: 1.2 },
+	noeud:   { logo: 0, globeOpacite: 0, particules: 1, forme: 3, cameraZ: 4.4, tunnel: 0, aberration: 1 },
+	galaxie: { logo: 0, globeX: 0, globeY: 0.2, globeEchelle: 0.7, globeOpacite: 0.8, verrou: 0, particules: 1, forme: 4, cameraZ: 5.2, tunnel: 0, aberration: 1.4 },
 };
 function lancerExperience(main: HTMLElement, exp: HTMLElement) {
 	const canvas = exp.querySelector('canvas')!;
@@ -334,7 +334,8 @@ function lancerExperience(main: HTMLElement, exp: HTMLElement) {
 		// 1. Arrivée : vitesse lumière, puis le globe apparaît
 		gsap.timeline()
 			.to(P, { vitesse: 0, aberration: 1, duration: 2.6, ease: 'expo.out' }, 0.1)
-			.to(P, { globeOpacite: 1, duration: 2, ease: 'power2.out' }, 0.9);
+			// le logo s'assemble pièce par pièce pendant que la vitesse lumière ralentit
+			.to(P, { assemblage: 1, duration: 2.8, ease: 'power3.out' }, 0.5);
 		window.dispatchEvent(new CustomEvent('son:warp'));
 		// 2. Scénario : chaque section déclenche son « plan »
 		let courant = 'globe';
@@ -362,7 +363,7 @@ function lancerExperience(main: HTMLElement, exp: HTMLElement) {
 // ---------- Réseau de particules (canvas 2D) : des nœuds reliés, attirés par la souris ----------
 function lancerReseau(canvas: HTMLCanvasElement): () => void {
 	const c = canvas.getContext('2d')!;
-	const couleurs = ['#ff3b4e', '#ffc93c', '#8cc4ff'];
+	const couleurs = ['#ff3b4e', '#ffffff', '#c9d3e6'];
 	let w = 0, h = 0, actif = true;
 	const souris = { x: -999, y: -999 };
 	const dpr = Math.min(devicePixelRatio, 2);

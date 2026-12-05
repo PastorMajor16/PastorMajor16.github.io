@@ -1,0 +1,60 @@
+---
+// Gabarit de la PAGE D'ACCUEIL « Nuit-Mosaïque » : même <head> que les autres pages
+// (référencement, aperçu de partage), mais sa propre navigation, son intro 3D et son thème.
+// Pas de <ClientRouter /> ici : la page d'accueil est riche en 3D, elle se charge toujours en entier
+// (Astro fait automatiquement un chargement complet quand on y arrive depuis une autre page).
+import { routes, useTranslations, type Lang } from '../i18n/ui';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/unbounded/400.css';
+import '@fontsource/unbounded/800.css';
+import '../styles/nuit.css';
+
+interface Props {
+	lang: Lang;
+	title: string;
+	description?: string;
+}
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
+const desc = description ?? t('site.tagline');
+const absolu = (chemin: string) => (Astro.site ? new URL(chemin, Astro.site).href : chemin);
+const pageTitle = `${title} · ${t('site.name')}`;
+const alt = routes.home;
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={desc} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="alternate" hreflang="fr" href={alt.fr} />
+		<link rel="alternate" hreflang="en" href={alt.en} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{pageTitle}</title>
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={desc} />
+		<meta property="og:image" content={absolu('/og-image.png')} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:url" content={absolu(Astro.url.pathname)} />
+		<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" content="#0b0c11" />
+		<!-- Avant tout affichage : mouvement réduit ? intro déjà vue pendant cette visite ? -->
+		<script is:inline>
+			if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduit', 'sans-intro');
+			else if (sessionStorage.getItem('intro-nuit-vue')) document.documentElement.classList.add('sans-intro');
+		</script>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
