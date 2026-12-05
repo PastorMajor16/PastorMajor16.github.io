@@ -1,0 +1,81 @@
+/* ===========================================================================
+   Thème « Nuit-Mosaïque » pour TOUTES LES AUTRES PAGES (À propos, Projets,
+   fiches projet, Doctorat, Contact, 404) : même fond nuit, mêmes couleurs,
+   coins très arrondis et textes bien lisibles que la page d'accueil.
+   Chargé par layouts/Base.astro APRÈS global.css (il redéfinit ses couleurs).
+   =========================================================================== */
+:root {
+	--rouge: #e10a33; --jaune: #ffb703; --bleu-vif: #2156f3; --navy: #16244a;
+	--vert: #ff3355;              /* accent (liens, puces) : rouge éclairci, lisible sur fond nuit */
+	--vert-clair: #16171f;        /* fond des cartes */
+	--bleu: #ffffff;              /* titres */
+	--bleu-nuit: #0b0c11;
+	--gris-bleu: #9aa3ba;
+	--texte: #eef0f6;
+	--texte-doux: #b9bfcf;
+	--fond: #0b0c11;
+	--bordure: #272a36;
+	--surface2: #1d1f29;
+	--rayon: 28px;
+	--largeur: 72rem;
+	color-scheme: dark;
+	font-size: 18px;
+}
+body { background: var(--fond); color: var(--texte); }
+/* lueurs de couleur dans le fond, comme sur l'accueil */
+body::before {
+	content: ''; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+	background: radial-gradient(40% 35% at 15% 20%, rgb(225 10 51 / 0.14), transparent 70%),
+		radial-gradient(35% 30% at 85% 30%, rgb(33 86 243 / 0.14), transparent 70%),
+		radial-gradient(30% 30% at 50% 95%, rgb(255 183 3 / 0.08), transparent 70%);
+}
+h1 { font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 0.95; }
+h2 { font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.8rem); }
+a { color: var(--vert); }
+a:hover { color: #fff; }
+::selection { background: var(--rouge); color: #fff; }
+
+/* --- Cartes et encadrés : fond sombre, bord fin, coins très arrondis --- */
+.encadre, aside, .fait, .phase, .etape, figure, .carte, .entete-carte, .liens li {
+	border-radius: var(--rayon) !important;
+}
+.encadre, .fait, aside, .phase {
+	background: var(--vert-clair) !important; border: 1px solid var(--bordure);
+}
+.phase { border-top: 4px solid var(--jaune) !important; }
+.pastilles li, .outils li { background: var(--surface2) !important; color: #fff !important; border: 1px solid var(--bordure); }
+.pastilles.fortes li { background: var(--rouge) !important; border-color: var(--rouge); }
+
+/* --- Boutons : pilules --- */
+.btn { border-radius: 999px !important; padding: 0.8rem 1.5rem !important; font-weight: 600; }
+.btn.plein, a.btn:not(.plein):where(.contact *) { background: var(--rouge) !important; border-color: var(--rouge) !important; color: #fff !important; }
+.btn.plein:hover { background: #fff !important; border-color: #fff !important; color: #0b0c11 !important; }
+.btn:not(.plein) { border-color: var(--bordure) !important; color: #fff; }
+.btn:not(.plein):hover { background: var(--surface2) !important; }
+
+/* --- Filtres de la page Projets --- */
+.filtres button { background: var(--vert-clair) !important; color: #fff !important; border-color: var(--bordure) !important; border-radius: 999px !important; }
+.filtres button[aria-pressed='true'] { background: var(--rouge) !important; border-color: var(--rouge) !important; }
+
+/* --- Cartes de projets et structures : tuiles de couleur (mosaïque) --- */
+.structures .carte { background: var(--navy) !important; }
+.structures .carte:nth-child(2) { background: var(--bleu-vif) !important; }
+.pistes li { background: var(--navy) !important; border-radius: var(--rayon) !important; }
+.pistes li:nth-child(2) { background: var(--rouge) !important; }
+.pistes li:nth-child(3) { background: var(--bleu-vif) !important; }
+.statut.prevu { background: var(--surface2) !important; color: var(--texte-doux) !important; }
+
+/* --- Photos et vidéos --- */
+img, video { border-radius: inherit; }
+.image, .video { border-radius: var(--rayon) !important; }
+.photo { border-color: var(--rouge) !important; }
+
+/* --- 404 --- */
+.code { color: transparent !important; -webkit-text-stroke: 2px var(--rouge) !important; }
+
+/* --- Ancienne intro des pages : fond nuit --- */
+html.intro #intro { background: #05060a !important; }
+::view-transition { background: linear-gradient(160deg, #e10a33, #0b0c11 70%); }
+
+/* --- Pied de page --- */
+footer { border-top-color: var(--bordure) !important; color: var(--texte-doux) !important; }

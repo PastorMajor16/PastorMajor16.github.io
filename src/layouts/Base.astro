@@ -13,6 +13,7 @@ import '@fontsource/barlow/500.css';
 import '@fontsource/barlow/600.css';
 import '../styles/global.css';
 import '../styles/motion.css';
+import '../styles/nuit-pages.css';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -69,7 +70,7 @@ const rideau = {
 		<meta property="og:url" content={absolu(Astro.url.pathname)} />
 		<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="theme-color" content="#14213d" />
+		<meta name="theme-color" content="#0b0c11" />
 		<!-- Transitions animées entre les pages, sans rechargement complet -->
 		<ClientRouter />
 		<!-- Avant tout affichage : active le mode animé (sauf « mouvement réduit ») et l'intro à la 1re visite -->

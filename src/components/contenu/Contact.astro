@@ -1,17 +1,18 @@
 ---
-// Contenu de la page Contact (FR et EN).
-// Les liens viennent de src/data/profil.ts : s'ils sont vides, on affiche « Bientôt disponible ».
+// Contenu de la page Contact (FR et EN), style « Nuit-Mosaïque » : une grande tuile de couleur par moyen de contact.
+// Les coordonnées viennent de src/data/profil.ts (comptes personnels uniquement, à la demande de Kabir).
 import { contact, contactTextes } from '../../data/profil';
 import type { Lang } from '../../i18n/ui';
 
 interface Props { lang: Lang; titre: string }
 const { lang, titre } = Astro.props;
 const c = contactTextes[lang];
+const en = lang === 'en';
 
-const liens = [
-	{ label: c.email, href: contact.email ? `mailto:${contact.email}` : '', texte: contact.email },
-	{ label: c.linkedin, href: contact.linkedin, texte: contact.linkedin.replace(/^https?:\/\/(www\.)?/, '') },
-	{ label: c.github, href: contact.github, texte: contact.github.replace(/^https?:\/\/(www\.)?/, '') },
+const tuiles = [
+	{ label: c.email, href: `mailto:${contact.email}`, texte: contact.email, couleur: 'var(--rouge)', externe: false },
+	{ label: 'Facebook', href: contact.facebook, texte: 'Cheick Abdoul-Kabir', couleur: '#1877f2', externe: true },
+	...contact.whatsapp.map((w) => ({ label: `WhatsApp · ${en && w.pays === 'Chine' ? 'China' : w.pays}`, href: w.lien, texte: w.numero, couleur: '#1fa855', externe: true })),
 ];
 const cv = contact.cv[lang];
 ---
@@ -19,38 +20,33 @@ const cv = contact.cv[lang];
 <h1>{titre}</h1>
 <p class="intro">{c.intro}</p>
 
-<ul class="liens">
-	{liens.map((l) => (
-		<li>
-			<span class="label">{l.label}</span>
-			{l.href ? <a href={l.href}>{l.texte}</a> : <span class="bientot">{c.bientot}</span>}
+<ul class="tuiles">
+	{tuiles.map((t) => (
+		<li style={`--c:${t.couleur}`}>
+			<a href={t.href} target={t.externe ? '_blank' : undefined} rel={t.externe ? 'noopener' : undefined}>
+				<span class="label">{t.label}</span>
+				<span class="texte">{t.texte}</span>
+				<span class="fleche" aria-hidden="true">→</span>
+			</a>
 		</li>
 	))}
 </ul>
 
-{cv ? <a class="btn" href={cv} download>{c.cv}</a> : <p class="bientot">{c.cv} : {c.bientot}</p>}
+{cv && <a class="btn plein" href={cv} download>{c.cv}</a>}
 
 <style>
-	.intro { font-size: 1.1rem; color: var(--texte-doux); max-width: 40rem; }
-	.liens { list-style: none; padding: 0; margin: 2rem 0; max-width: 36rem; }
-	.liens li {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.9rem 0;
-		border-bottom: 1px solid var(--bordure);
-		flex-wrap: wrap;
+	.intro { font-size: 1.15rem; color: var(--texte-doux); max-width: 40rem; }
+	.tuiles { list-style: none; padding: 0; margin: 2rem 0 2.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+	.tuiles a {
+		position: relative; display: flex; flex-direction: column; gap: 0.3rem; min-height: 9rem; padding: 1.5rem 1.6rem;
+		border-radius: 28px; background: var(--c); color: #fff; text-decoration: none; overflow: hidden;
+		transition: transform 0.3s, box-shadow 0.3s;
 	}
-	.label { font-weight: 600; color: var(--bleu); }
-	.bientot { color: var(--texte-doux); font-style: italic; }
-	.btn {
-		display: inline-block;
-		padding: 0.65rem 1.3rem;
-		border-radius: 0.5rem;
-		background: var(--vert);
-		color: #fff;
-		text-decoration: none;
-		font-weight: 600;
-	}
-	.btn:hover { background: var(--bleu); color: #fff; }
+	.tuiles a::after { content: ''; position: absolute; right: -2rem; bottom: -2rem; width: 7rem; height: 7rem; border-radius: 50%; background: rgb(255 255 255 / 0.14); }
+	.tuiles a:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgb(0 0 0 / 0.4); }
+	.label { font-family: var(--titre); font-weight: 800; font-size: 1.6rem; text-transform: uppercase; line-height: 1; }
+	.texte { font-weight: 600; font-size: 1.1rem; word-break: break-word; }
+	.fleche { position: absolute; right: 1.4rem; top: 1.2rem; font-size: 1.5rem; }
+	.btn { display: inline-block; text-decoration: none; }
+	@media (max-width: 40rem) { .tuiles { grid-template-columns: 1fr; } }
 </style>
