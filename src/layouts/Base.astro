@@ -85,8 +85,19 @@ const rideau = {
 			<slot />
 		</main>
 		<Footer lang={lang} />
+		<!-- Bouton son (ambiance synthétisée, coupée par défaut) -->
+		<button
+			id="bouton-son" type="button" aria-pressed="false"
+			aria-label={lang === 'fr' ? 'Activer le son' : 'Turn sound on'}
+			data-activer={lang === 'fr' ? 'Activer le son' : 'Turn sound on'}
+			data-couper={lang === 'fr' ? 'Couper le son' : 'Turn sound off'}
+		>
+			<span class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+			<span class="son-texte" aria-hidden="true">{lang === 'fr' ? 'SON' : 'SOUND'}</span>
+		</button>
 		<script>
 			import '../scripts/motion';
+			import '../scripts/son';
 		</script>
 	</body>
 </html>

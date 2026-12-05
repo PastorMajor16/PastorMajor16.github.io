@@ -76,6 +76,12 @@ Fil conducteur : *la technologie au service de la gestion de projet, du suivi-é
   - Nouvelle présentation : « Étudiant-entrepreneur entre le Burkina Faso et la Chine… » + rôles qui défilent.
   - **« Mon parcours »** 2018 → 2027 en défilement horizontal (`Parcours.astro`), **appel final** géant, **réseau de particules** sur la page Doctorat, **transition rideau** rouge entre les pages, **reflet lumineux** sur les cartes.
 
+- [x] **Étape 9** : expérience cinématique (2026-12-05)
+  - `src/scripts/experience.ts` : une seule scène 3D plein écran derrière l’accueil — vitesse lumière à l’arrivée, globe holographique (grille, anneaux de scan, satellites, arcs, ondes), 7 000 particules qui se métamorphosent (sphère → « K » → nœud de données → trophée → galaxie), tunnel de lumière, post-effets cinéma (halo lumineux, aberration chromatique, grain, vignettage).
+  - Scénario : chaque section porte `data-scene` ; en l’atteignant, la caméra passe au « plan » suivant (`ETATS` dans `motion.ts`) : plongée sur le Burkina, tunnel, « K », voyage vers la Chine, galaxie finale.
+  - Accueil en mode sombre (`src/styles/cine.css`) : panneaux en verre, coins de visée, étiquettes HUD, chiffres holographiques ; titres « glitch », curseur en viseur.
+  - **Son** (`src/scripts/son.ts`) : nappe futuriste et effets synthétisés en direct (Web Audio, aucun fichier), coupé par défaut, bouton 🔊 en bas à gauche, choix mémorisé.
+
 ## Mettre le site à jour (après une modification)
 ```
 npm run build          # vérifier qu’il n’y a pas d’erreur
@@ -128,6 +134,10 @@ Suivre la publication : onglet **Actions** du dépôt sur GitHub.
   - Three.js : une **scène**, une **caméra**, un **rendu** ; les points du globe sont dessinés par un petit programme (shader) exécuté par la carte graphique.
   - `import()` dynamique : le code 3D n’est téléchargé que s’il est utile, après l’affichage de la page.
   - Deux animations ne doivent jamais viser le même élément (sinon elles se contrarient) : l’apparition et l’effacement du globe sont sur deux éléments différents.
+- Étape 9 :
+  - **Post-traitement** (EffectComposer) : l’image 3D passe par des filtres comme au cinéma ; l’ordre compte (le grain doit venir après la conversion des couleurs, sinon voile gris).
+  - **Web Audio** : on fabrique le son avec des oscillateurs, des filtres et du bruit ; les navigateurs exigent un clic avant de jouer un son.
+  - Un navigateur en arrière-plan (onglet masqué, capture « headless ») met les animations en pause : il faut tester avec la page visible.
 
 ## Captures
 Voir le dossier [`captures/`](captures/).

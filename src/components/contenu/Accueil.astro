@@ -7,6 +7,7 @@ import { routes, type Lang } from '../../i18n/ui';
 import Structures from './Structures.astro';
 import { Image } from 'astro:assets';
 import portrait from '../../assets/portrait-kabir.png';
+import '../../styles/cine.css';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,12 +20,15 @@ const statuts = {
 }[lang];
 ---
 
-<section class="hero hero-3d">
-	<!-- Globe 3D (Three.js), chargé par scripts/motion.ts -->
-	<div class="scene" data-globe data-villes={JSON.stringify(c.villes)}>
-		<canvas aria-label={c.globeAlt} role="img"></canvas>
-		{c.villes.map((v) => <span class:list={['ville', v.place, { principale: v.principale }]}>{v.etiquette}</span>)}
-	</div>
+<!-- Expérience cinématique : une scène 3D plein écran derrière toute la page (scripts/experience.ts) -->
+<div class="experience" data-experience data-villes={JSON.stringify(c.villes)} aria-hidden="true">
+	<canvas></canvas>
+	{c.villes.map((v) => <span class:list={['ville', v.place, { principale: v.principale }]}>{v.etiquette}</span>)}
+</div>
+
+<div class="cine">
+<section class="hero hero-3d" data-scene="globe">
+	<p class="sr-only">{c.globeAlt}</p>
 	<div class="texte">
 		<div class="identite">
 			{contact.photo && <Image class="mini-portrait" src={portrait} alt={contact.nomComplet} width={64} height={64} loading="eager" />}
@@ -51,7 +55,8 @@ const statuts = {
 	</div>
 </div>
 
-<section>
+<section data-scene="plongee">
+	<p class="hud-etiquette">// SIGNAL · BURKINA FASO</p>
 	<h2>{c.chiffresTitre}</h2>
 	<div class="grille chiffres">
 		{c.chiffres.map((ch) => (
@@ -63,13 +68,14 @@ const statuts = {
 	</div>
 </section>
 
-<Parcours lang={lang} />
+<div data-scene="tunnel"><Parcours lang={lang} /></div>
 
-<Structures lang={lang} />
+<div data-scene="lettre"><Structures lang={lang} /></div>
 
-<Galerie donnees={galerieNgi} lang={lang} format="paysage" horizontale />
+<div data-scene="chine"><Galerie donnees={galerieNgi} lang={lang} format="paysage" horizontale /></div>
 
-<section>
+<section data-scene="noeud">
+	<p class="hud-etiquette">// MODULES · COMPÉTENCES</p>
 	<h2>{c.axesTitre}</h2>
 	<div class="grille domaines">
 		{c.axes.map((axe) => (
@@ -91,13 +97,14 @@ const statuts = {
 
 
 <!-- Grand appel final : texte géant qui défile + bouton rond aimanté -->
-<section class="appel">
+<section class="appel" data-scene="galaxie">
 	<div class="appel-defile" aria-hidden="true">
 		<div class="appel-piste">{[0, 1, 2, 3].map(() => <span>{appelFinal[lang].defile} <i>✦</i></span>)}</div>
 	</div>
 	<p>{appelFinal[lang].texte}</p>
 	<a class="appel-bouton" href={routes.contact[lang]}><span>{appelFinal[lang].bouton}</span></a>
 </section>
+</div>
 
 <style>
 	/* ---------- Appel final ---------- */
@@ -123,7 +130,7 @@ const statuts = {
 		padding: 5rem max(1.25rem, calc(50vw - 32rem)) 5rem;
 		min-height: calc(100svh - 3.6rem);
 		display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 1rem;
-		background: radial-gradient(ellipse at 30% 50%, #1b3f8a 0%, #0f2550 40%, #070f22 100%);
+		background: transparent;
 		color: #fff;
 	}
 	.hero-3d .texte { position: relative; z-index: 2; }

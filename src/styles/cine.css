@@ -1,0 +1,103 @@
+/* ===========================================================================
+   Thème « cinéma » de l'accueil : fond 3D plein écran, panneaux en verre,
+   bords néon, étiquettes façon interface futuriste (HUD).
+   Chargé uniquement par la page d'accueil (Accueil.astro).
+   =========================================================================== */
+
+/* --- La scène 3D fixe, derrière tout --- */
+.experience { position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 70% 40%, #12306b 0%, #081633 45%, #050b18 100%); }
+.experience canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* --- Page entière en mode sombre --- */
+html:has(.cine) body { background: #050b18; color: #e6edf5; }
+html:has(.cine) main { background: transparent; }
+.cine { color: #e6edf5; }
+.cine h2, .cine h3 { color: #fff; }
+.cine a:not(.btn):not(.appel-bouton) { color: #ffc93c; }
+
+/* En-tête et pied de page en verre fumé */
+html:has(.cine) header { background: rgb(5 11 24 / 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: rgb(140 196 255 / 0.15); }
+html:has(.cine) header .nom { color: #fff; }
+html:has(.cine) header nav a { color: #b9c7d6; }
+html:has(.cine) header nav a[aria-current='page'], html:has(.cine) header nav a:hover { color: #fff; border-bottom-color: #ff3b4e; }
+html:has(.cine) header .langue { color: #ffc93c; border-color: #ffc93c; }
+html:has(.cine) footer { background: rgb(5 11 24 / 0.7); color: #93a6b9; border-top-color: rgb(140 196 255 / 0.15); }
+
+/* --- Étiquettes HUD --- */
+.hud-etiquette {
+	font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.75rem; letter-spacing: 0.18em;
+	color: #ff3b4e; margin: 0 0 0.3rem; text-transform: uppercase;
+}
+
+/* --- Panneaux en verre avec bord néon et coins de visée --- */
+.cine .chiffre,
+.cine .structures .carte,
+.cine .domaines .carte,
+.cine .galerie figure {
+	background: linear-gradient(145deg, rgb(18 40 74 / 0.55), rgb(5 11 24 / 0.55)) !important;
+	backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgb(140 196 255 / 0.18) !important;
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.02) inset, 0 20px 60px rgb(0 0 0 / 0.35);
+	color: #e6edf5;
+}
+.cine .chiffre::before,
+.cine .domaines .carte::before,
+.cine .structures .carte::before {
+	content: ''; position: absolute; inset: 6px; pointer-events: none; z-index: 2;
+	background:
+		linear-gradient(#ffc93c, #ffc93c) top left / 14px 2px, linear-gradient(#ffc93c, #ffc93c) top left / 2px 14px,
+		linear-gradient(#ffc93c, #ffc93c) top right / 14px 2px, linear-gradient(#ffc93c, #ffc93c) top right / 2px 14px,
+		linear-gradient(#ff3b4e, #ff3b4e) bottom left / 14px 2px, linear-gradient(#ff3b4e, #ff3b4e) bottom left / 2px 14px,
+		linear-gradient(#ff3b4e, #ff3b4e) bottom right / 14px 2px, linear-gradient(#ff3b4e, #ff3b4e) bottom right / 2px 14px;
+	background-repeat: no-repeat; opacity: 0.85;
+}
+.cine .chiffre, .cine .domaines .carte, .cine .structures .carte { position: relative; }
+
+/* Chiffres façon écrans holographiques */
+.cine .chiffre strong {
+	color: #fff !important; font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+	text-shadow: 0 0 18px rgb(77 141 255 / 0.9), 0 0 4px rgb(255 255 255 / 0.6);
+}
+.cine .chiffre span { color: #b9c7d6 !important; }
+.cine .chiffre::after {
+	content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+	background: linear-gradient(transparent 0%, rgb(140 196 255 / 0.12) 50%, transparent 100%) 0 0 / 100% 12px;
+	animation: balayage 3s linear infinite; opacity: 0.6;
+}
+@keyframes balayage { to { background-position: 0 120px; } }
+
+/* Domaines */
+.cine .domaines .carte { border-top: 3px solid #ff3b4e !important; }
+.cine .domaines .carte > p, .cine .exemples li { color: #c9d6e3; }
+.cine .exemples { border-top-color: rgb(140 196 255 / 0.15); }
+.cine .exemples li { border-bottom-color: rgb(140 196 255 / 0.12); }
+.cine .statut.prevu { background: rgb(140 196 255 / 0.15); color: #b9c7d6; }
+
+/* Structures : NGI / K-Study */
+.cine .structures .intro { color: #b9c7d6; }
+.cine .structures .carte:first-child { border-top: 3px solid #ff3b4e !important; }
+.cine .structures .carte:last-child { border-top: 3px solid #ffc93c !important; }
+
+/* Galerie NGI */
+.cine .galerie .intro { color: #b9c7d6; }
+
+/* Parcours : fond transparent pour laisser voir le tunnel de lumière */
+.cine .parcours { background: transparent !important; box-shadow: none !important; }
+.cine .etape { background: linear-gradient(145deg, rgb(18 40 74 / 0.6), rgb(5 11 24 / 0.6)) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* Bandeau et appel final : laissent passer la 3D */
+.cine .bandeau { background: linear-gradient(90deg, #d7263d, #12284a 50%, #d7263d) !important; box-shadow: 0 0 40px rgb(215 38 61 / 0.5); }
+.cine .appel { background: linear-gradient(180deg, transparent, rgb(215 38 61 / 0.35) 40%, rgb(215 38 61 / 0.55)) !important; }
+
+/* Téléphone : le texte du héros passe sous le globe */
+@media (max-width: 48rem) {
+	.cine .hero-3d { padding-top: 46svh !important; }
+	/* sur téléphone, les étiquettes des villes gêneraient la lecture */
+	.experience .ville { display: none; }
+}
+
+/* Mouvement réduit / pas de 3D : fond fixe en dégradé (la scène n'est pas lancée) */
+@media (prefers-reduced-motion: reduce) {
+	.experience canvas, .experience .ville { display: none; }
+}

@@ -131,32 +131,16 @@ function page() {
 			nettoyages.push(() => window.clearInterval(minuterie));
 		}
 
-		// Globe 3D (chargé à la demande : Three.js n'est téléchargé que sur l'accueil)
-		const scene = hero.querySelector<HTMLElement>('[data-globe]');
-		if (scene && webgl()) {
-			const canvas = scene.querySelector('canvas')!;
-			const etiquettes = [...scene.querySelectorAll<HTMLElement>('.ville')];
-			const villes = JSON.parse(scene.dataset.villes ?? '[]').map((v: { etiquette: string; lat: number; lon: number; principale?: boolean }) => ({ nom: v.etiquette, ...v }));
-			import('./globe').then(({ creerGlobe }) => {
-				if (!document.body.contains(canvas)) return; // la page a changé entre-temps
-				const g = creerGlobe(canvas, villes, etiquettes);
-				nettoyages.push(() => g.detruire());
-			});
-			// apparition sur le canvas, effacement au défilement sur le conteneur : deux éléments différents
-			// (sinon les deux animations se contrarient)
-			gsap.from(canvas, { opacity: 0, scale: 0.7, duration: 1.6, ease: 'expo.out', delay: 0.3 });
-			// En descendant : le globe grossit, plonge et s'efface
-			gsap.to(scene, {
-				scale: 1.5, yPercent: 25, opacity: 0, ease: 'none',
-				scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-			});
-		}
 		// Le texte du héros s'éloigne en douceur quand on descend (parallaxe)
 		gsap.to(hero.querySelector('.texte'), {
 			yPercent: -15, opacity: 0.2, ease: 'none',
 			scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
 		});
 	}
+
+	// --- EXPÉRIENCE CINÉMATIQUE (accueil) : scène 3D + scénario au défilement ---
+	const exp = main.querySelector<HTMLElement>('[data-experience]');
+	if (exp && webgl()) lancerExperience(main, exp);
 
 	// --- Titres de page (h1 hors héros) ---
 	main.querySelectorAll<HTMLElement>('h1').forEach((h) => {
@@ -174,6 +158,8 @@ function page() {
 		gsap.from(s.words, {
 			yPercent: 110, duration: 0.8, stagger: 0.05, ease: 'power3.out',
 			scrollTrigger: { trigger: h, start: 'top 88%' },
+			// petit « glitch » holographique quand le titre arrive
+			onStart: () => { h.classList.add('glitch'); setTimeout(() => h.classList.remove('glitch'), 750); },
 		});
 	});
 
@@ -319,6 +305,56 @@ function page() {
 				y((e.clientY - r.top - r.height / 2) * 0.4);
 			});
 			b.addEventListener('pointerleave', () => { x(0); y(0); });
+		});
+	});
+}
+
+// ---------- Scénario de l'expérience cinématique ----------
+// Chaque section de l'accueil porte un attribut data-scene ; quand on l'atteint,
+// la scène 3D passe à l'état correspondant (transition de 1,8 s, façon plan de cinéma).
+type Etat = Partial<import('./experience').Parametres>;
+const ETATS: Record<string, Etat> = {
+	globe:   { globeX: 1.25, globeY: 0, globeEchelle: 0.8, globeOpacite: 1, verrou: 0, cameraZ: 4.2, particules: 0, forme: 0, tunnel: 0, aberration: 1 },
+	plongee: { globeX: 0, globeY: 0, globeEchelle: 1.6, globeOpacite: 1, verrou: 1, cibleLat: 12.37, cibleLon: -1.53, cameraZ: 3.4, particules: 0, forme: 0, tunnel: 0, aberration: 1.5 },
+	tunnel:  { globeX: 0, globeEchelle: 0.4, globeOpacite: 0, verrou: 1, cameraZ: 4.2, particules: 0, tunnel: 1, aberration: 2.2 },
+	lettre:  { globeOpacite: 0, tunnel: 0, particules: 1, forme: 1, cameraZ: 4.6, aberration: 1 },
+	chine:   { globeX: -1.2, globeY: 0, globeEchelle: 0.95, globeOpacite: 1, verrou: 1, cibleLat: 30.5, cibleLon: 112, cameraZ: 4.2, particules: 0.35, forme: 2, tunnel: 0, aberration: 1.2 },
+	noeud:   { globeOpacite: 0, particules: 1, forme: 3, cameraZ: 4.4, tunnel: 0, aberration: 1 },
+	galaxie: { globeX: 0, globeY: 0.2, globeEchelle: 0.7, globeOpacite: 0.8, verrou: 0, particules: 1, forme: 4, cameraZ: 5.2, tunnel: 0, aberration: 1.4 },
+};
+function lancerExperience(main: HTMLElement, exp: HTMLElement) {
+	const canvas = exp.querySelector('canvas')!;
+	const etiquettes = [...exp.querySelectorAll<HTMLElement>('.ville')];
+	const villes = JSON.parse(exp.dataset.villes ?? '[]');
+	import('./experience').then(({ creerExperience }) => {
+		if (!document.body.contains(canvas)) return; // la page a changé entre-temps
+		const xp = creerExperience(canvas, villes, etiquettes);
+		nettoyages.push(() => xp.detruire());
+		const P = xp.P;
+		// 1. Arrivée : vitesse lumière, puis le globe apparaît
+		gsap.timeline()
+			.to(P, { vitesse: 0, aberration: 1, duration: 2.6, ease: 'expo.out' }, 0.1)
+			.to(P, { globeOpacite: 1, duration: 2, ease: 'power2.out' }, 0.9);
+		window.dispatchEvent(new CustomEvent('son:warp'));
+		// 2. Scénario : chaque section déclenche son « plan »
+		let courant = 'globe';
+		const aller = (nom: string) => {
+			if (nom === courant || !ETATS[nom]) return;
+			courant = nom;
+			const etat = { ...ETATS[nom] };
+			// petit coup de vitesse lumière à chaque changement de plan
+			gsap.timeline()
+				.to(P, { vitesse: 0.35, duration: 0.35, ease: 'power2.in' })
+				.to(P, { vitesse: 0, duration: 1.4, ease: 'expo.out' });
+			gsap.to(P, { ...etat, duration: 1.8, ease: 'power3.inOut', overwrite: 'auto' });
+			window.dispatchEvent(new CustomEvent('son:scene', { detail: nom }));
+		};
+		main.querySelectorAll<HTMLElement>('[data-scene]').forEach((sec) => {
+			ScrollTrigger.create({
+				trigger: sec, start: 'top 55%', end: 'bottom 45%',
+				onEnter: () => aller(sec.dataset.scene!),
+				onEnterBack: () => aller(sec.dataset.scene!),
+			});
 		});
 	});
 }
