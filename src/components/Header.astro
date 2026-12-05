@@ -54,7 +54,8 @@ const menu: PageKey[] = ['home', 'about', 'projects', 'phd', 'contact'];
 		align-items: center;
 		gap: 0.55rem;
 		font-weight: 700;
-		font-size: 1.2rem;
+		font-size: 1.15rem;
+		white-space: nowrap;
 		color: var(--bleu);
 		text-decoration: none;
 	}
@@ -89,6 +90,7 @@ const menu: PageKey[] = ['home', 'about', 'projects', 'phd', 'contact'];
 	@media (max-width: 40rem) {
 		.barre { justify-content: space-between; gap: 0.6rem 1rem; }
 		nav { order: 3; flex-basis: 100%; gap: 0.9rem; font-size: 0.95rem; }
+		.nom { font-size: 1rem; }
 	}
 	.logo { width: 2.1rem; height: 2.1rem; display: block; transition: transform 0.4s; }
 	.nom:hover .logo { transform: rotate(-12deg) scale(1.08); }

@@ -7,7 +7,7 @@
 
 export const contact = {
 	nomComplet: 'Cheick Abdoul-Kabir OUEDRAOGO',
-	nomCourt: 'Kabir',
+	nomCourt: 'Cheick Abdoul-Kabir',
 	email: 'c.a.kabirouedraogo@gmail.com',
 	linkedin: 'https://www.linkedin.com/in/cheick-abdoul-kabir-ouedraogo-5b628a263',
 	github: 'https://github.com/PastorMajor16',

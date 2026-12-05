@@ -24,7 +24,7 @@ export type PageKey = keyof typeof routes;
 
 export const ui = {
 	fr: {
-		'site.name': 'Kabir',
+		'site.name': 'Cheick Abdoul-Kabir',
 		'site.tagline': 'La technologie au service de la gestion de projet et du développement durable',
 		'nav.home': 'Accueil',
 		'nav.about': 'À propos',
@@ -36,7 +36,7 @@ export const ui = {
 		'wip': 'Page en construction.',
 	},
 	en: {
-		'site.name': 'Kabir',
+		'site.name': 'Cheick Abdoul-Kabir',
 		'site.tagline': 'Technology serving project management and sustainable development',
 		'nav.home': 'Home',
 		'nav.about': 'About',
