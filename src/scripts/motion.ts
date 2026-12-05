@@ -18,6 +18,11 @@ const pointeurFin = () => window.matchMedia('(hover: hover) and (pointer: fine)'
 
 let ctx: gsap.Context | null = null;
 let splits: SplitText[] = [];
+let nettoyages: (() => void)[] = []; // globe 3D, réseau de particules… à détruire au changement de page
+
+const webgl = () => {
+	try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; }
+};
 
 // ---------- 1. Intro (seulement à la première visite de la session) ----------
 function intro(): Promise<void> {
@@ -85,25 +90,70 @@ function page() {
 	}
 
 	// --- Héros de l'accueil et de la page doctorat ---
-	const hero = main.querySelector('.hero');
+	const hero = main.querySelector<HTMLElement>('.hero');
 	if (hero) {
 		const h1 = hero.querySelector('h1');
 		const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 		if (h1) {
 			const s = SplitText.create(h1, { type: 'chars,words', mask: 'words' });
 			splits.push(s);
-			tl.from(s.chars, { yPercent: 120, rotate: 8, duration: 1, stagger: 0.025 });
+			tl.from(s.chars, { yPercent: 120, rotate: 8, duration: 1.1, stagger: 0.03 });
 		}
-		tl.from(hero.querySelectorAll('.bonjour, .surtitre'), { y: 20, opacity: 0, duration: 0.6 }, 0)
-			.from(hero.querySelectorAll('.titre, .intro'), { y: 30, opacity: 0, duration: 0.8, stagger: 0.12 }, '-=0.6')
-			.from(hero.querySelectorAll('.btn'), { y: 20, opacity: 0, scale: 0.9, duration: 0.6, stagger: 0.1 }, '-=0.5')
-			.from(hero.querySelector('.photo-cadre, .photo'), { scale: 0.4, rotate: -25, opacity: 0, duration: 1.2, ease: 'elastic.out(1, 0.6)' }, 0.2);
-		// Le portrait flotte légèrement
+		const sel = (q: string) => hero.querySelectorAll(q);
+		tl.from(sel('.identite, .bonjour, .surtitre'), { y: 20, opacity: 0, duration: 0.6 }, 0)
+			.from(sel('.roles, .titre, .intro'), { y: 30, opacity: 0, duration: 0.8, stagger: 0.12 }, '-=0.7')
+			.from(sel('.btn'), { y: 20, opacity: 0, scale: 0.9, duration: 0.6, stagger: 0.1 }, '-=0.5')
+			.from(sel('.legende, .defiler'), { opacity: 0, duration: 0.8 }, '-=0.3');
 		const photo = hero.querySelector('.photo-cadre, .photo');
-		if (photo) gsap.to(photo, { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
-		// Le héros s'éloigne en douceur quand on descend (parallaxe)
+		if (photo) {
+			tl.from(photo, { scale: 0.4, rotate: -25, opacity: 0, duration: 1.2, ease: 'elastic.out(1, 0.6)' }, 0.2);
+			gsap.to(photo, { y: -10, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.5 });
+		}
+
+		// Rôles qui se remplacent (« Je suis … ») avec un effet de lettres
+		const role = hero.querySelector<HTMLElement>('.role-tournant');
+		if (role?.dataset.roles) {
+			const roles: string[] = JSON.parse(role.dataset.roles);
+			let i = 0;
+			const suivant = () => {
+				i = (i + 1) % roles.length;
+				gsap.to(role, {
+					yPercent: -60, opacity: 0, duration: 0.35, ease: 'power2.in',
+					onComplete: () => {
+						role.textContent = roles[i];
+						const sp = SplitText.create(role, { type: 'chars' });
+						gsap.fromTo(role, { yPercent: 0, opacity: 1 }, { yPercent: 0, opacity: 1, duration: 0 });
+						gsap.from(sp.chars, { yPercent: 80, opacity: 0, rotateX: -90, stagger: 0.025, duration: 0.5, ease: 'back.out(2)', onComplete: () => sp.revert() });
+					},
+				});
+			};
+			const minuterie = window.setInterval(suivant, 2600);
+			nettoyages.push(() => window.clearInterval(minuterie));
+		}
+
+		// Globe 3D (chargé à la demande : Three.js n'est téléchargé que sur l'accueil)
+		const scene = hero.querySelector<HTMLElement>('[data-globe]');
+		if (scene && webgl()) {
+			const canvas = scene.querySelector('canvas')!;
+			const etiquettes = [...scene.querySelectorAll<HTMLElement>('.ville')];
+			const villes = JSON.parse(scene.dataset.villes ?? '[]').map((v: { etiquette: string; lat: number; lon: number; principale?: boolean }) => ({ nom: v.etiquette, ...v }));
+			import('./globe').then(({ creerGlobe }) => {
+				if (!document.body.contains(canvas)) return; // la page a changé entre-temps
+				const g = creerGlobe(canvas, villes, etiquettes);
+				nettoyages.push(() => g.detruire());
+			});
+			// apparition sur le canvas, effacement au défilement sur le conteneur : deux éléments différents
+			// (sinon les deux animations se contrarient)
+			gsap.from(canvas, { opacity: 0, scale: 0.7, duration: 1.6, ease: 'expo.out', delay: 0.3 });
+			// En descendant : le globe grossit, plonge et s'efface
+			gsap.to(scene, {
+				scale: 1.5, yPercent: 25, opacity: 0, ease: 'none',
+				scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+			});
+		}
+		// Le texte du héros s'éloigne en douceur quand on descend (parallaxe)
 		gsap.to(hero.querySelector('.texte'), {
-			yPercent: -12, opacity: 0.4, ease: 'none',
+			yPercent: -15, opacity: 0.2, ease: 'none',
 			scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
 		});
 	}
@@ -135,7 +185,7 @@ function page() {
 	];
 	const deja = new Set<Element>();
 	const cibles = gsap.utils.toArray<HTMLElement>(main.querySelectorAll(groupes.join(','))).filter((el) => {
-		if (el.closest('.hero') || el.matches('[data-domaine]') || deja.has(el)) return false;
+		if (el.closest('.hero, .parcours') || el.matches('[data-domaine]') || deja.has(el)) return false;
 		deja.add(el);
 		return true;
 	});
@@ -198,6 +248,35 @@ function page() {
 		});
 	}
 
+	// --- « Mon parcours » : panneaux qui défilent à l'horizontale (ordinateur) ---
+	mm.add('(min-width: 64rem)', () => {
+		const sec = main.querySelector<HTMLElement>('.parcours');
+		const piste = sec?.querySelector<HTMLElement>('.piste');
+		if (!sec || !piste) return;
+		const distance = () => piste.scrollWidth - piste.clientWidth + 0;
+		const largeur = () => piste.scrollWidth - (sec.clientWidth - parseFloat(getComputedStyle(sec).paddingLeft) * 2);
+		const tl = gsap.timeline({
+			scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + largeur(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
+		});
+		tl.to(piste, { x: () => -largeur(), ease: 'none' }, 0)
+			.to(sec.querySelector('.barre span'), { scaleX: 1, ease: 'none' }, 0);
+		// chaque grande année glisse un peu plus vite que sa carte (profondeur)
+		sec.querySelectorAll<HTMLElement>('.annee').forEach((a) => {
+			gsap.fromTo(a, { xPercent: 30 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: a.parentElement!, containerAnimation: tl, start: 'left right', end: 'right left', scrub: true } });
+		});
+		void distance;
+	});
+	// Téléphone : les étapes apparaissent l'une après l'autre
+	mm.add('(max-width: 63.99rem)', () => {
+		gsap.utils.toArray<HTMLElement>('.parcours .etape').forEach((e, i) => {
+			gsap.from(e, { x: i % 2 ? 60 : -60, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%' } });
+		});
+	});
+
+	// --- Réseau de particules (page Doctorat) ---
+	const reseau = main.querySelector<HTMLCanvasElement>('canvas.reseau');
+	if (reseau) nettoyages.push(lancerReseau(reseau));
+
 	// --- Défilement horizontal de la galerie NGI (ordinateur) ---
 	mm.add('(min-width: 64rem)', () => {
 		const sec = main.querySelector<HTMLElement>('.galerie.horizontale');
@@ -222,6 +301,8 @@ function page() {
 			gsap.set(c, { transformPerspective: 900 });
 			const bouge = (e: PointerEvent) => {
 				const r = c.getBoundingClientRect();
+				c.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+				c.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
 				ry(((e.clientX - r.left) / r.width - 0.5) * 10);
 				rx(-((e.clientY - r.top) / r.height - 0.5) * 10);
 			};
@@ -242,6 +323,45 @@ function page() {
 	});
 }
 
+// ---------- Réseau de particules (canvas 2D) : des nœuds reliés, attirés par la souris ----------
+function lancerReseau(canvas: HTMLCanvasElement): () => void {
+	const c = canvas.getContext('2d')!;
+	const couleurs = ['#ff3b4e', '#ffc93c', '#8cc4ff'];
+	let w = 0, h = 0, actif = true;
+	const souris = { x: -999, y: -999 };
+	const dpr = Math.min(devicePixelRatio, 2);
+	type P = { x: number; y: number; vx: number; vy: number; c: string; r: number };
+	let pts: P[] = [];
+	const init = () => {
+		w = canvas.clientWidth; h = canvas.clientHeight;
+		canvas.width = w * dpr; canvas.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+		const n = Math.round(Math.min(90, (w * h) / 9000));
+		pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, c: couleurs[Math.floor(Math.random() * 3)], r: 1.5 + Math.random() * 2 }));
+	};
+	const bouge = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); souris.x = e.clientX - r.left; souris.y = e.clientY - r.top; };
+	window.addEventListener('pointermove', bouge);
+	const ro = new ResizeObserver(init); ro.observe(canvas); init();
+	const dessin = () => {
+		if (!actif) return;
+		requestAnimationFrame(dessin);
+		c.clearRect(0, 0, w, h);
+		for (const p of pts) {
+			const dx = souris.x - p.x, dy = souris.y - p.y, d = Math.hypot(dx, dy);
+			if (d < 160) { p.vx += dx / d * 0.02; p.vy += dy / d * 0.02; }
+			p.vx *= 0.985; p.vy *= 0.985;
+			p.x += p.vx + Math.sin(p.y * 0.01) * 0.1; p.y += p.vy;
+			if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+		}
+		for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+			const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+			if (d < 120) { c.strokeStyle = `rgba(140,196,255,${(1 - d / 120) * 0.35})`; c.lineWidth = 1; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
+		}
+		for (const p of pts) { c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill(); }
+	};
+	dessin();
+	return () => { actif = false; ro.disconnect(); window.removeEventListener('pointermove', bouge); };
+}
+
 // ---------- Cycle de vie avec les transitions de page d'Astro ----------
 async function demarrer() {
 	document.documentElement.classList.add('pret');
@@ -254,6 +374,8 @@ async function demarrer() {
 }
 
 function nettoyer() {
+	nettoyages.forEach((n) => n());
+	nettoyages = [];
 	splits.forEach((s) => s.revert());
 	splits = [];
 	ctx?.revert();

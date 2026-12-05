@@ -21,12 +21,12 @@ html.intro #intro {
 }
 .intro-nom { display: flex; overflow: hidden; font-weight: 700; letter-spacing: 0.18em; font-size: clamp(0.8rem, 2.6vw, 1.2rem); }
 .intro-nom span { display: inline-block; }
-.intro-barre { width: min(18rem, 60vw); height: 3px; background: #9fd9b9; transform: scaleX(0); transform-origin: left; }
+.intro-barre { width: min(18rem, 60vw); height: 3px; background: #ffc93c; transform: scaleX(0); transform-origin: left; }
 
 /* --- Barre de progression de lecture --- */
 #progression {
 	position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50;
-	background: linear-gradient(90deg, var(--vert), #9fd9b9, var(--bleu));
+	background: linear-gradient(90deg, var(--vert), #ffc93c, var(--bleu));
 	transform: scaleX(0); transform-origin: left; pointer-events: none;
 }
 
@@ -49,7 +49,7 @@ header.cache { transform: translateY(-100%); }
 html.motion .frise { border-left-color: var(--bordure) !important; }
 .frise-trait {
 	position: absolute; left: -3px; top: 0; bottom: 0; width: 3px;
-	background: linear-gradient(var(--vert), #9fd9b9); transform-origin: top;
+	background: linear-gradient(var(--vert), #ffc93c); transform-origin: top;
 }
 
 /* --- Cartes en 3D : un peu de profondeur --- */
@@ -67,3 +67,20 @@ html.motion .frise { border-left-color: var(--bordure) !important; }
 	*, *::before, *::after { animation: none !important; transition: none !important; }
 	#intro, #progression, #curseur { display: none !important; }
 }
+
+/* --- Reflet lumineux qui suit la souris sur les cartes (ordinateur) --- */
+[data-tilt] { position: relative; }
+[data-tilt]::after {
+	content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+	background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.28), transparent 45%);
+	opacity: 0; transition: opacity 0.3s;
+}
+[data-tilt]:hover::after { opacity: 1; }
+
+/* --- Transition « rideau » entre les pages : l'ancienne page monte, un éclair rouge,
+       la nouvelle arrive par le bas (retour arrière : sens inverse) --- */
+::view-transition { background: linear-gradient(160deg, #d7263d, #12284a 70%); }
+@keyframes rideau-sortie { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); transform: translateY(-6%) scale(0.98); } }
+@keyframes rideau-entree { from { clip-path: inset(100% 0 0 0); transform: translateY(8%); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes rideau-sortie-retour { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); transform: translateY(6%) scale(0.98); } }
+@keyframes rideau-entree-retour { from { clip-path: inset(0 0 100% 0); transform: translateY(-8%); } to { clip-path: inset(0 0 0 0); transform: none; } }

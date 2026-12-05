@@ -1,9 +1,13 @@
 /* Styles communs à tout le site. */
 
 :root {
-	--vert: #1f6f4a;        /* développement durable */
-	--vert-clair: #e7f3ec;
-	--bleu: #16324f;        /* technologie, sérieux */
+	/* Palette « NGI » : rouge, jaune, bleu (les noms --vert / --vert-clair sont historiques :
+	   ils désignent la couleur d’accent principale du site, aujourd’hui le rouge) */
+	--vert: #d7263d;        /* rouge NGI : boutons, liens, accents */
+	--vert-clair: #fff6dc;  /* fond clair jaune pâle */
+	--bleu: #12284a;        /* bleu nuit : titres, fonds sombres */
+	--jaune: #ffc93c;       /* lumière, points forts */
+	--bleu-vif: #2f6fed;    /* 3D, dégradés */
 	--texte: #1d2430;
 	--texte-doux: #5b6573;
 	--fond: #ffffff;

@@ -65,7 +65,7 @@ export const accueil = {
 		bonjour: 'Bonjour, je suis',
 		titre: 'Gestion de projet · Technologies numériques · Développement durable',
 		intro:
-			'Étudiant en double Master (Computer Technology en Chine et gestion de projet), ingénieur des travaux en réseaux et systèmes et champion national de débat. Je mets la technologie au service des projets à impact : suivi-évaluation, aide à la décision et développement durable.',
+			'Étudiant-entrepreneur entre le Burkina Faso et la Chine, je relie technologie, management de projet et impact. Ingénieur en réseaux et systèmes, spécialisé en réalité virtuelle, je pilote NGI et K-Study et je mets les données au service des projets de développement durable. Double champion national de débat, je sais porter une vision et fédérer autour d’elle.',
 		boutonProjets: 'Voir mes projets',
 		boutonContact: 'Me contacter',
 		axesTitre: 'Mes domaines',
@@ -74,6 +74,17 @@ export const accueil = {
 			{ titre: 'IA, data & réalité virtuelle', texte: 'Système VR interactif de planification de trajectoire sous Unity, données et IA appliquées aux projets.', exemples: [['Système VR de planification de trajectoire (Master)','encours'],['Bibliothèque de prompts pour chef de projet','prevu'],['Tableau de bord d’impact 1CA','prevu'],['Agent IA de reporting','prevu']] },
 			{ titre: 'Gestion de projet & suivi-évaluation', texte: 'Planification, coordination, indicateurs et aide à la décision, avec un cas réel : le projet de reboisement « Une Concession, Un Arbre ».', exemples: [['Projet de reboisement 1CA (AMP Sahel)','fait'],['« Ma Thèse en 180 secondes » 2023 (AUF)','fait'],['Cadre de suivi-évaluation 1CA','prevu'],['Outil d’aide à la décision multicritère (AHP)','prevu']] },
 			{ titre: 'Art oratoire & leadership', texte: 'Champion national de débat, coach, formateur, jury et maître de cérémonie : je sais expliquer, convaincre et fédérer.', exemples: [['Champion national de débat et d’art oratoire','fait'],['Finale internationale de débat à Beyrouth','fait'],['Conférences pour étudiants dans plusieurs domaines','fait'],['Coaching, formations et jurys de prise de parole','encours'],['Vlogs et création de contenu','encours'],['Personal branding LinkedIn','prevu']] },
+		],
+		rolesPrefixe: 'Je suis',
+		roles: ['étudiant-entrepreneur', 'ingénieur réseaux & systèmes', 'développeur en réalité virtuelle', 'manager de projet', 'double champion national de débat', 'promoteur de NGI et K-Study'],
+		globeAlt: 'Globe terrestre en 3D reliant Ouagadougou à la Chine et à Beyrouth',
+		globeLegende: 'Ouagadougou → Chine · Beyrouth : mon parcours en un coup d’œil. Faites tourner le globe !',
+		villes: [
+			{ etiquette: 'Ouagadougou', lat: 12.37, lon: -1.53, principale: true },
+			{ etiquette: 'AHUT · Ma’anshan', lat: 31.67, lon: 118.51, place: 'haut' },
+			{ etiquette: 'K-Study · Chengdu', lat: 30.66, lon: 104.06, place: 'gauche' },
+			{ etiquette: 'NGI · Yiwu', lat: 29.31, lon: 120.08, place: 'bas' },
+			{ etiquette: 'Beyrouth · finale 2022', lat: 33.89, lon: 35.5 },
 		],
 		bandeau: ['Gestion de projet', 'Suivi-évaluation', 'Aide à la décision', 'Réalité virtuelle', 'Réseaux & systèmes', 'Développement durable', 'Art oratoire', 'NGI · K-Study'],
 		chiffresTitre: 'En quelques chiffres',
@@ -89,7 +100,7 @@ export const accueil = {
 		bonjour: 'Hello, I am',
 		titre: 'Project management · Digital technology · Sustainable development',
 		intro:
-			'Graduate student pursuing two Master’s degrees (Computer Technology in China and Project Management), network and systems engineer and national debate champion. I use technology to serve impact projects: monitoring and evaluation, decision support and sustainable development.',
+			'Student entrepreneur between Burkina Faso and China, I connect technology, project management and impact. A networks and systems engineer specialising in virtual reality, I run NGI and K-Study and put data to work for sustainable development projects. A two-time national debate champion, I know how to carry a vision and rally people around it.',
 		boutonProjets: 'See my projects',
 		boutonContact: 'Contact me',
 		axesTitre: 'My fields',
@@ -98,6 +109,17 @@ export const accueil = {
 			{ titre: 'AI, data & virtual reality', texte: 'Interactive VR system for trajectory planning with Unity, data and AI applied to projects.', exemples: [['VR trajectory planning system (Master’s)','encours'],['Prompt library for project managers','prevu'],['1CA impact dashboard','prevu'],['AI reporting agent','prevu']] },
 			{ titre: 'Project management & M&E', texte: 'Planning, coordination, indicators and decision support, with a real case: the “Une Concession, Un Arbre” (One Compound, One Tree) reforestation project.', exemples: [['1CA reforestation project (AMP Sahel)','fait'],['“Ma Thèse en 180 secondes” 2023 (AUF)','fait'],['1CA monitoring & evaluation framework','prevu'],['Multi-criteria decision support tool (AHP)','prevu']] },
 			{ titre: 'Public speaking & leadership', texte: 'National debate champion, coach, trainer, jury member and master of ceremonies: I know how to explain, convince and unite.', exemples: [['National debate and public speaking champion','fait'],['International debate final in Beirut','fait'],['Talks for students in several fields','fait'],['Public speaking coaching, training and juries','encours'],['Vlogs and content creation','encours'],['LinkedIn personal branding','prevu']] },
+		],
+		rolesPrefixe: 'I am',
+		roles: ['a student entrepreneur', 'a networks & systems engineer', 'a virtual reality developer', 'a project manager', 'a two-time national debate champion', 'the founder of NGI and K-Study'],
+		globeAlt: '3D globe linking Ouagadougou to China and Beirut',
+		globeLegende: 'Ouagadougou → China · Beirut: my journey at a glance. Spin the globe!',
+		villes: [
+			{ etiquette: 'Ouagadougou', lat: 12.37, lon: -1.53, principale: true },
+			{ etiquette: 'AHUT · Ma’anshan', lat: 31.67, lon: 118.51, place: 'haut' },
+			{ etiquette: 'K-Study · Chengdu', lat: 30.66, lon: 104.06, place: 'gauche' },
+			{ etiquette: 'NGI · Yiwu', lat: 29.31, lon: 120.08, place: 'bas' },
+			{ etiquette: 'Beirut · 2022 final', lat: 33.89, lon: 35.5 },
 		],
 		bandeau: ['Project management', 'Monitoring & evaluation', 'Decision support', 'Virtual reality', 'Networks & systems', 'Sustainable development', 'Public speaking', 'NGI · K-Study'],
 		chiffresTitre: 'Key figures',
@@ -578,4 +600,48 @@ export const videos = {
 			{ fichier: '/videos/k-study-arrivee-etudiant.mp4', titre: 'K-Study: supporting a student all the way to China', detail: 'From the airport welcome to settling in at university', format: 'portrait' },
 		],
 	},
+};
+
+// ---------------------------------------------------------------------------
+// « Mon parcours » (accueil) : l'histoire année par année, en défilement horizontal
+// ---------------------------------------------------------------------------
+export const parcours = {
+	fr: {
+		titre: 'Mon parcours',
+		sousTitre: 'De la tribune des débats aux laboratoires en Chine.',
+		etapes: [
+			{ annee: '2018', titre: 'Premiers pas à l’oral', texte: 'Club de débat et d’art oratoire du lycée Philippe Zinda Kaboré, avec mon coach et mentor.' },
+			{ annee: '2019', titre: 'Meilleur débatteur national', texte: 'Vice-champion national de débat (catégorie secondaire) et champion de « 10 minutes pour convaincre ».' },
+			{ annee: '2020', titre: 'Champion national', texte: 'Champion et meilleur orateur du championnat national. Bac C (mathématiques et sciences physiques).' },
+			{ annee: '2021', titre: 'Champion à l’université', texte: 'Champion national en catégorie supérieure et champion SENACUB avec l’Université Joseph KI-ZERBO.' },
+			{ annee: '2022', titre: 'Beyrouth et premier prix tech', texte: 'Finaliste du championnat international francophone de débat, BTS réseaux, prix Tech4Sahel au FRSIT, stage portail captif.' },
+			{ annee: '2023', titre: 'Ingénieur et formateur', texte: 'Ingénieur des travaux en réseaux et systèmes, stage en gestion de projet à l’AUF (MT180), formations en rhétorique.' },
+			{ annee: '2024', titre: 'Cap sur la Chine', texte: 'Master Computer Technology à l’AHUT (réalité virtuelle) et associé de NGI, l’entreprise d’acquisition de matériel.' },
+			{ annee: '2025', titre: 'Impact sur le terrain', texte: 'Master en gestion de projet, projet 1CA (330 ménages, 686 plants) et lancement de K-Study pour les études en Chine.' },
+			{ annee: '2026', titre: 'Recherche et transmission', texte: '3e prix au forum d’innovation de l’AHUT, webinaires et masterclass, et ce portfolio.' },
+			{ annee: '2027', titre: 'Et ensuite : le doctorat', texte: 'Fin des deux Masters et doctorat en gestion de projet, suivi-évaluation et aide à la décision.' },
+		],
+	},
+	en: {
+		titre: 'My journey',
+		sousTitre: 'From the debate podium to research labs in China.',
+		etapes: [
+			{ annee: '2018', titre: 'First steps in public speaking', texte: 'Debate and public speaking club at Lycée Philippe Zinda Kaboré, with my coach and mentor.' },
+			{ annee: '2019', titre: 'National best debater', texte: 'National runner-up in debate (secondary category) and champion of “10 minutes to convince”.' },
+			{ annee: '2020', titre: 'National champion', texte: 'Champion and best speaker of the national championship. Science baccalaureate (série C).' },
+			{ annee: '2021', titre: 'University champion', texte: 'National champion in the higher-education category and SENACUB champion with Joseph KI-ZERBO University.' },
+			{ annee: '2022', titre: 'Beirut and a first tech award', texte: 'Finalist at the international Francophone debate championship, networks diploma, Tech4Sahel award at FRSIT, captive portal internship.' },
+			{ annee: '2023', titre: 'Engineer and trainer', texte: 'Networks and systems engineer, project management internship at AUF (MT180), rhetoric training sessions.' },
+			{ annee: '2024', titre: 'Heading to China', texte: 'Master’s in Computer Technology at AHUT (virtual reality) and partner at NGI, an equipment sourcing company.' },
+			{ annee: '2025', titre: 'Impact in the field', texte: 'Master’s in Project Management, 1CA project (330 households, 686 seedlings) and launch of K-Study for studies in China.' },
+			{ annee: '2026', titre: 'Research and sharing', texte: 'Third prize at the AHUT innovation forum, webinars and masterclasses, and this portfolio.' },
+			{ annee: '2027', titre: 'Next: the PhD', texte: 'Completion of both Master’s degrees and a PhD in project management, M&E and decision support.' },
+		],
+	},
+};
+
+// Grand appel final de l'accueil
+export const appelFinal = {
+	fr: { defile: 'Travaillons ensemble', texte: 'Un projet, une collaboration, une candidature de doctorat ? Parlons-en.', bouton: 'Me contacter' },
+	en: { defile: 'Let’s work together', texte: 'A project, a collaboration, a PhD position? Let’s talk.', bouton: 'Contact me' },
 };

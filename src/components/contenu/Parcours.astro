@@ -1,0 +1,67 @@
+---
+// « Mon parcours » : une histoire en panneaux. Sur ordinateur, la section reste fixe
+// et les années défilent à l'horizontale (géré par scripts/motion.ts).
+import { parcours } from '../../data/profil';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = parcours[lang];
+---
+
+<section class="parcours">
+	<div class="entete">
+		<h2>{c.titre}</h2>
+		<p>{c.sousTitre}</p>
+	</div>
+	<div class="piste">
+		{c.etapes.map((e, i) => (
+			<article class="etape">
+				<span class="annee" aria-hidden="true">{e.annee}</span>
+				<div class="contenu">
+					<p class="num">{e.annee} · {String(i + 1).padStart(2, '0')}/{c.etapes.length}</p>
+					<h3>{e.titre}</h3>
+					<p>{e.texte}</p>
+				</div>
+			</article>
+		))}
+	</div>
+	<div class="barre" aria-hidden="true"><span></span></div>
+</section>
+
+<style>
+	.parcours {
+		position: relative; overflow: visible;
+		/* fond plein écran sans élargir la section (sinon bande blanche quand elle est épinglée) */
+		margin: 0 0 3rem; padding: 4rem 0 3rem;
+		background: #081522; box-shadow: 0 0 0 100vmax #081522; clip-path: inset(0 -100vmax); color: #fff;
+	}
+	.entete h2 { color: #fff; font-size: clamp(2rem, 5vw, 3.4rem); margin: 0; }
+	.entete p { color: #93a6b9; margin: 0.3rem 0 2.5rem; }
+	.piste { display: grid; gap: 1.2rem; }
+	.entete, .barre { position: relative; z-index: 1; }
+	.etape {
+		position: relative; min-height: 15rem; border-radius: 1.2rem; padding: 1.6rem 1.6rem 1.4rem;
+		background: linear-gradient(145deg, #10263d, #0b1b2c); border: 1px solid rgb(255 201 60 / 0.18);
+		display: flex; align-items: flex-end; overflow: hidden;
+	}
+	.annee {
+		position: absolute; top: -0.6rem; right: -0.4rem; font-size: clamp(5rem, 12vw, 9rem); font-weight: 900; line-height: 1;
+		color: transparent; -webkit-text-stroke: 2px rgb(255 201 60 / 0.35); letter-spacing: -0.04em;
+	}
+	.contenu { position: relative; }
+	.num { color: #ffc93c; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.08em; margin: 0; }
+	.etape h3 { color: #fff; font-size: 1.35rem; margin: 0.3rem 0 0.4rem; }
+	.etape p:last-child { color: #c9d6e3; margin: 0; font-size: 0.98rem; }
+	.barre { display: none; }
+
+	/* Ordinateur : panneaux côte à côte, défilement horizontal piloté par le scroll */
+	@media (min-width: 64rem) {
+		.parcours { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+		.piste { display: flex; gap: 1.5rem; width: max-content; }
+		.etape { width: 26rem; min-height: 22rem; }
+		.etape:last-child { background: linear-gradient(145deg, #d7263d, #10263d); }
+		.barre { display: block; height: 3px; margin-top: 2.2rem; background: rgb(255 255 255 / 0.12); border-radius: 2px; }
+		.barre span { display: block; height: 100%; background: linear-gradient(90deg, #ffc93c, #ffc93c); transform-origin: left; transform: scaleX(0); }
+	}
+</style>

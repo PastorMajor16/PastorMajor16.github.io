@@ -24,6 +24,18 @@ const desc = description ?? t('site.tagline');
 // Adresses complètes (nécessaires pour l’aperçu de partage) : `site` sera rempli à l’étape 6 (mise en ligne)
 const absolu = (chemin: string) => (Astro.site ? new URL(chemin, Astro.site).href : chemin);
 const pageTitle = `${title} · ${t('site.name')}`;
+
+// Transition « rideau » entre les pages (animations définies dans styles/motion.css)
+const rideau = {
+	forwards: {
+		old: { name: 'rideau-sortie', duration: '0.55s', easing: 'cubic-bezier(0.7, 0, 0.3, 1)', fillMode: 'both' },
+		new: { name: 'rideau-entree', duration: '0.65s', delay: '0.12s', easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fillMode: 'both' },
+	},
+	backwards: {
+		old: { name: 'rideau-sortie-retour', duration: '0.55s', easing: 'cubic-bezier(0.7, 0, 0.3, 1)', fillMode: 'both' },
+		new: { name: 'rideau-entree-retour', duration: '0.65s', delay: '0.12s', easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fillMode: 'both' },
+	},
+};
 ---
 
 <!doctype html>
@@ -50,7 +62,7 @@ const pageTitle = `${title} · ${t('site.name')}`;
 		<meta property="og:url" content={absolu(Astro.url.pathname)} />
 		<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="theme-color" content="#16324f" />
+		<meta name="theme-color" content="#12284a" />
 		<!-- Transitions animées entre les pages, sans rechargement complet -->
 		<ClientRouter />
 		<!-- Avant tout affichage : active le mode animé (sauf « mouvement réduit ») et l'intro à la 1re visite -->
@@ -69,7 +81,7 @@ const pageTitle = `${title} · ${t('site.name')}`;
 			<span class="intro-barre"></span>
 		</div>
 		<Header lang={lang} page={page} alt={alt} />
-		<main transition:animate="slide">
+		<main transition:animate={rideau}>
 			<slot />
 		</main>
 		<Footer lang={lang} />

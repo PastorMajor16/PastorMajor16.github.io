@@ -70,6 +70,12 @@ Fil conducteur : *la technologie au service de la gestion de projet, du suivi-é
   - Intro « K » (1re visite), titres qui montent lettre par lettre, portrait à anneau tournant, formes floues animées, bandeau de mots-clés réactif au défilement, compteurs, apparitions en cascade, images en rideau, frise qui se dessine, cartes en 3D et boutons aimantés (ordinateur), curseur personnalisé, barre de progression, en-tête qui se cache, galerie NGI en défilement horizontal (ordinateur), filtre des projets animé (Flip), transitions entre pages (`ClientRouter`).
   - Accessibilité : rien ne bouge si l’appareil demande « réduire les animations » ; contenu toujours lisible sans JavaScript.
 
+- [x] **Étape 8** : version « waouh » (2026-12-05)
+  - **Globe 3D interactif** (Three.js, `src/scripts/globe.ts`) : le monde en 4 338 points (`scripts/generer-globe.mjs` + `world-atlas`), arcs de lumière Ouagadougou → Chine (AHUT, NGI, K-Study) et Beyrouth, ondes sur les villes, étiquettes, étoiles ; se tourne à la souris ; chargé seulement sur l’accueil.
+  - Nouvelle **palette NGI** : bleu nuit, rouge, jaune (variables dans `global.css`).
+  - Nouvelle présentation : « Étudiant-entrepreneur entre le Burkina Faso et la Chine… » + rôles qui défilent.
+  - **« Mon parcours »** 2018 → 2027 en défilement horizontal (`Parcours.astro`), **appel final** géant, **réseau de particules** sur la page Doctorat, **transition rideau** rouge entre les pages, **reflet lumineux** sur les cartes.
+
 ## Mettre le site à jour (après une modification)
 ```
 npm run build          # vérifier qu’il n’y a pas d’erreur
@@ -118,6 +124,10 @@ Suivre la publication : onglet **Actions** du dépôt sur GitHub.
   - `gsap.matchMedia()` permet d’activer un effet seulement sur grand écran ou avec une souris, et de l’annuler proprement sinon.
   - Avec les transitions de page d’Astro, les scripts se relancent sur l’événement `astro:page-load` (et on nettoie tout sur `astro:before-swap`).
   - `prefers-reduced-motion` : respecter ce réglage est une règle d’accessibilité de base.
+- Étape 8 :
+  - Three.js : une **scène**, une **caméra**, un **rendu** ; les points du globe sont dessinés par un petit programme (shader) exécuté par la carte graphique.
+  - `import()` dynamique : le code 3D n’est téléchargé que s’il est utile, après l’affichage de la page.
+  - Deux animations ne doivent jamais viser le même élément (sinon elles se contrarient) : l’apparition et l’effacement du globe sont sur deux éléments différents.
 
 ## Captures
 Voir le dossier [`captures/`](captures/).
